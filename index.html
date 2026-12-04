@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Français Sem 5 — End-Sem Exam 2026 Prep Hub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            parisian: {
+              50: '#f4f6fb',
+              100: '#e6ecf6',
+              200: '#c7d5ec',
+              500: '#2b50aa',
+              600: '#1e3a8a',
+              700: '#172e6e',
+              900: '#0f1c42',
+            },
+            crimson: {
+              500: '#e11d48',
+              600: '#be123c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbar & transitions */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+
+    .fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tricolore subtle top accent bar */
+    .tricolore-bar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #1d4ed8 33.33%, #f8fafc 33.33%, #f8fafc 66.66%, #e11d48 66.66%, #e11d48 100%);
+    }
+
+    /* Flashcard flip effect */
+    .flip-card { perspective: 1000px; }
+    .flip-inner {
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .flip-back { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-blue-200 dark:selection:bg-blue-900">
+
+  <!-- Tricolore Top Bar -->
+  <div class="tricolore-bar h-1.5 w-full fixed top-0 left-0 z-50"></div>
+
+  <!-- Toast Notification Container (No alert() used!) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-1.5 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <button id="mobile-menu-btn" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Open Navigation">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+      <div>
+        <span class="font-serif font-bold text-lg tracking-tight text-slate-900 dark:text-white">Français Sem 5</span>
+        <span class="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">2026</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="mobile-progress-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">0%</span>
+      <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Toggle theme">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs z-40 hidden lg:hidden" onclick="closeMobileMenu()"></div>
+
+  <!-- Main Shell -->
+  <div class="flex min-h-screen pt-1.5">
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar" class="fixed lg:sticky top-1.5 left-0 z-40 h-[calc(100vh-0.375rem)] w-72 bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out shrink-0">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-200/70 dark:border-slate-800 flex items-center justify-between">
+        <div class="cursor-pointer" onclick="navigateTo('dashboard')">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center font-serif font-bold text-base shadow-sm">Fr</span>
+            <div>
+              <h1 class="font-serif font-bold text-lg leading-tight text-slate-900 dark:text-white">Sem 5 Prep Hub</h1>
+              <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">End-Sem Exam 2026</p>
+            </div>
+          </div>
+        </div>
+        <button onclick="toggleDarkMode()" class="hidden lg:flex p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Toggle Dark Mode">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden text-slate-600"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+        <button onclick="closeMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Overall Progress Widget -->
+      <div class="px-5 py-3.5 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Exam Readiness</span>
+          <span id="sidebar-progress-text" class="text-blue-600 dark:text-blue-400">0 / 10 topics</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated dynamically by JS -->
+      </nav>
+
+      <!-- Footer Helper -->
+      <div class="p-3.5 border-t border-slate-200/70 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>Bon courage ! 🇫🇷</span>
+        <button onclick="resetAllProgress()" class="text-rose-600 dark:text-rose-400 hover:underline font-medium">Reset Progress</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-6 lg:py-8 max-w-5xl mx-auto w-full">
+      <div id="content-area" class="fade-in">
+        <!-- Active Section Rendered Dynamically Here -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION DATA & LOGIC                                              -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE MANAGEMENT & LOCAL STORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'french_sem5_2026_prep_v1';
+
+    let appState = {
+      activeTab: 'dashboard',
+      completedTopics: {}, // e.g., { pc: true, y_en: true }
+      quizScores: {},      // stores latest score per exercise
+      savedEssay: '',
+      essayChecks: {},
+      darkMode: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        }
+        // Respect system dark mode on first visit if not saved
+        if (appState.darkMode || (!raw && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+          appState.darkMode = true;
+        }
+      } catch (err) {
+        console.error('Failed to load state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+      updateProgressUI();
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      document.documentElement.classList.toggle('dark', appState.darkMode);
+      saveState();
+    }
+
+    function markTopicComplete(topicId, completed = true) {
+      appState.completedTopics[topicId] = completed;
+      saveState();
+      renderSidebar();
+      if (completed) {
+        showToast('Topic marked as Exam-Ready! 🎉', 'success');
+      }
+    }
+
+    function resetAllProgress() {
+      appState.completedTopics = {};
+      appState.quizScores = {};
+      appState.essayChecks = {};
+      saveState();
+      renderSidebar();
+      renderActiveSection();
+      showToast('Progress has been reset.', 'info');
+    }
+
+    // Custom Toast Notification (Never uses alert/confirm)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900',
+        warning: 'bg-amber-500 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 2. NAVIGATION STRUCTURE (ALL 9 SYLLABUS TOPICS + MOCK EXAM)
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'dashboard', num: '', label: 'Syllabus Dashboard', icon: 'layout-dashboard', trackable: false },
+      { id: 'passe_compose', num: '1', label: 'Passé Composé', icon: 'history', trackable: true },
+      { id: 'futur_imparfait', num: '2', label: 'Futur Simple & Imparfait', icon: 'clock', trackable: true },
+      { id: 'pronom_relatif', num: '3', label: 'Pronom Relatif (Slide Quiz)', icon: 'link-2', trackable: true, badge: 'Slide' },
+      { id: 'cod_coi', num: '4', label: 'COD & COI', icon: 'arrow-right-left', trackable: true },
+      { id: 'y_en', num: '5', label: 'Pronoms Y & EN (Worksheets)', icon: 'sparkles', trackable: true, badge: '2 Sheets' },
+      { id: 'translations', num: '6', label: 'Translations (FR ↔ EN)', icon: 'languages', trackable: true },
+      { id: 'reading', num: '7', label: 'Reading Comprehension', icon: 'book-open', trackable: true },
+      { id: 'writing', num: '8', label: 'Writing: Décrivez un film', icon: 'pen-tool', trackable: true, badge: 'Topic' },
+      { id: 'civilisation', num: '9', label: 'Civilisation Française', icon: 'landmark', trackable: true },
+      { id: 'mock_exam', num: '★', label: 'Full Mock Exam (20 Qs)', icon: 'graduation-cap', trackable: true }
+    ];
+
+    // =========================================================================
+    // 3. EXACT CONTENT & WORKSHEET DATASETS (INCLUDING ALL 3 UPLOADED IMAGES)
+    // =========================================================================
+
+    // --- IMAGE 3: Slide "Complétez les phrases suivantes avec qui, que, où, dont" ---
+    const SLIDE_RELATIF_QUESTIONS = [
+      { id: 1, before: "L'ami de Marie", after: "est allée à la Réunion s'appelle Léa.", answer: ["qui"], explanation: "Followed directly by a verb (est allée) → Subject pronoun « qui »." },
+      { id: 2, before: "La Réunion est une île", after: "il fait beau.", answer: ["où"], explanation: "Refers to a place (une île) → « où » (where)." },
+      { id: 3, before: "La plage de sable", after: "Marie a découverte était magnifique.", answer: ["que"], explanation: "Followed by a subject + verb (Marie a découverte) → Direct object « que » (note feminine agreement: découverte!)." },
+      { id: 4, before: "L'année", after: "Pierre est allé au Mexique était l'année de ses 40 ans.", answer: ["où"], explanation: "Refers to a time expression (L'année) → « où » (when)." },
+      { id: 5, before: "Sanne lit un livre", after: "est intéressant.", answer: ["qui"], explanation: "Followed directly by the verb « est » → Subject pronoun « qui »." },
+      { id: 6, before: "Le film", after: "il a vu est super !", answer: ["qu'", "que"], preferred: "qu'", explanation: "Direct object before a vowel (« il ») → « que » elides to « qu' »!" },
+      { id: 7, before: "Le lycée", after: "j'ai passé mon BAC est excellent.", answer: ["où"], explanation: "Refers to a place (le lycée) → « où »." },
+      { id: 8, before: "Caroline est une fille", after: "est très belle.", answer: ["qui"], explanation: "Followed directly by the verb « est » → Subject pronoun « qui »." },
+      { id: 9, before: "Anne est la fille", after: "j'aime beaucoup.", answer: ["que"], explanation: "Followed by a subject (j'aime) → Direct object « que » (aiming/loving someone takes no preposition)." },
+      { id: 10, before: "C'est le livre", after: "je parle.", answer: ["dont"], explanation: "Verb construction is « parler DE » → always uses « dont »." },
+      { id: 11, before: "Tu as le vélo", after: "j'ai besoin.", answer: ["dont"], explanation: "Expression is « avoir besoin DE » → always uses « dont »." },
+      { id: 12, before: "C'est une araignée", after: "j'ai peur.", answer: ["dont"], explanation: "Expression is « avoir peur DE » → always uses « dont »." }
+    ];
+
+    // --- IMAGE 2: Liveworksheets "LES PRONOMS Y ET EN" (17 Questions) ---
+    const WORKSHEET_YEN_DROPDOWN = [
+      { id: 1, prompt: "J'ai des amis en Espagne.", before: "J'", after: "ai plusieurs.", answer: "en", why: "« des amis » + quantity (plusieurs) → EN." },
+      { id: 2, prompt: "Elle mange des fruits.", before: "Elle", after: "mange tous les jours.", answer: "en", why: "Partitive/indefinite « des fruits » → EN." },
+      { id: 3, prompt: "Tu veux des conseils ?", before: "Oui, j'", after: "veux.", answer: "en", why: "« des conseils » → EN." },
+      { id: 4, prompt: "Nous pensons à notre voyage.", before: "Nous", after: "pensons souvent.", answer: "y", why: "« penser à » + thing/idea → Y." },
+      { id: 5, prompt: "Nous parlons de notre projet.", before: "Nous", after: "parlons souvent.", answer: "en", why: "« parler de » + thing → EN." },
+      { id: 6, prompt: "Il travaille à la bibliothèque.", before: "Il", after: "travaille depuis un an.", answer: "y", why: "Place introduced by « à » (à la bibliothèque) → Y." },
+      { id: 7, prompt: "Ils vivent en France.", before: "Ils", after: "vivent depuis cinq ans.", answer: "y", why: "Place introduced by « en » (en France) → Y." },
+      { id: 8, prompt: "Il lit des livres.", before: "Il", after: "lit beaucoup.", answer: "en", why: "« des livres » + quantity (beaucoup) → EN." },
+      { id: 9, prompt: "Je m'inscris à ce cours.", before: "Je m'", after: "inscris demain.", answer: "y", why: "« s'inscrire à » + thing → Y (before verb, after reflexive « m' »)." },
+      { id: 10, prompt: "Vous avez des questions ?", before: "Oui, nous", after: "avons.", answer: "en", why: "« des questions » → EN." },
+      { id: 11, prompt: "Tu assistes à la réunion ?", before: "Oui, j'", after: "assiste.", answer: "y", why: "« assister à » + event → Y." },
+      { id: 12, prompt: "Ils reviennent de leurs vacances.", before: "Ils", after: "reviennent ravis.", answer: "en", why: "« revenir de » (coming back FROM) → EN." },
+      { id: 13, prompt: "Elle a besoin de repos.", before: "Elle", after: "a vraiment besoin.", answer: "en", why: "« avoir besoin de » → EN." },
+      { id: 14, prompt: "Elle croit en l'avenir.", before: "Elle", after: "croit vraiment.", answer: "y", why: "« croire en / à » + abstract thing (l'avenir) → Y." },
+      { id: 15, prompt: "Vous retournez à la plage ?", before: "Oui, nous", after: "retournons.", answer: "y", why: "Place introduced by « à » (à la plage) → Y." },
+      { id: 16, prompt: "Il répond à la question.", before: "Il", after: "répond.", answer: "y", why: "« répondre à » + thing (la question) → Y." },
+      { id: 17, prompt: "Je parle de mes rêves.", before: "J'", after: "parle souvent.", answer: "en", why: "« parler de » → EN." }
+    ];
+
+    // --- IMAGE 1: Palm-Border Worksheet (Q10-12 + Section 3 Q1-14) ---
+    const WORKSHEET_YEN_REWRITE_TOP = [
+      { id: "10", sentence: "L'étudiante pense <u>à son concours</u>.", answer: "L'étudiante y pense.", alt: ["l'etudiante y pense"], tip: "« penser à » + thing → replace with « y » before verb." },
+      { id: "11", sentence: "Ne réponds pas <u>à ton frère</u> !", answer: "Ne lui réponds pas !", alt: ["ne lui reponds pas", "ne lui reponds pas!"], tip: "EXAM TRAP! « à ton frère » is a PERSON, not a thing → use COI « lui », NOT « y »!" },
+      { id: "12", sentence: "Réfléchissez <u>à votre avenir</u> !", answer: "Réfléchissez-y !", alt: ["reflechissez-y", "reflechissez-y!"], tip: "Affirmative imperative + « à » + thing → attach « -y » after the verb with a hyphen." }
+    ];
+
+    const WORKSHEET_YEN_REWRITE_SEC3 = [
+      { id: "1", sentence: "Je ne m'attendais pas <u>à une réponse si rapide</u>.", answer: "Je ne m'y attendais pas.", alt: ["je ne m'y attendais pas"], tip: "Pronominal verb (s'attendre à): ne + m' + y + verb + pas." },
+      { id: "2", sentence: "Je suis très content <u>de mon voyage</u>.", answer: "J'en suis très content.", alt: ["j'en suis tres content"], tip: "« content de » → « en ». Note: Je + en = J'en." },
+      { id: "3", sentence: "Michel ne va plus penser <u>à son concours</u>.", answer: "Michel ne va plus y penser.", alt: ["michel ne va plus y penser"], tip: "Futur proche (aller + infinitive): place « y » right before the infinitive « penser »!" },
+      { id: "4", sentence: "Sa femme mange trop <u>de pain</u>.", answer: "Sa femme en mange trop.", alt: ["sa femme en mange trop"], tip: "Keep the quantity word « trop » at the end!" },
+      { id: "5", sentence: "Elle va revenir <u>de son voyage</u>.", answer: "Elle va en revenir.", alt: ["elle va en revenir"], tip: "« revenir de » → « en » goes right before the infinitive « revenir »." },
+      { id: "6", sentence: "Sylvie s'intéresse <u>à l'archéologie</u>.", answer: "Sylvie s'y intéresse.", alt: ["sylvie s'y interesse"], tip: "Pronominal verb (s'intéresser à): s' + y + verb." },
+      { id: "7", sentence: "Je ne suis pas invité <u>à son mariage</u>.", answer: "Je n'y suis pas invité.", alt: ["je n'y suis pas invite"], tip: "Negative with « y »: ne + y = n'y before « suis »." },
+      { id: "8", sentence: "Le directeur n'a pas répondu <u>à notre question</u>.", answer: "Le directeur n'y a pas répondu.", alt: ["le directeur n'y a pas repondu"], tip: "Passé composé + Y: Subject + n' + y + auxiliary (a) + pas + past participle (répondu)." },
+      { id: "9", sentence: "Aujourd'hui il n'y a pas <u>de vent</u>.", answer: "Aujourd'hui il n'y en a pas.", alt: ["aujourd'hui il n'y en a pas", "aujourd'hui, il n'y en a pas"], tip: "In « il n'y a pas de... », « en » ALWAYS comes right after « y »: « il n'y en a pas »." },
+      { id: "10", sentence: "Nous allons rester <u>dans la classe</u>.", answer: "Nous allons y rester.", alt: ["nous allons y rester"], tip: "Place (« dans la classe ») → « y » before the infinitive « rester »." },
+      { id: "11", sentence: "Robert va <u>au Canada</u>.", answer: "Robert y va.", alt: ["robert y va"], tip: "Place (« au Canada ») → « y » before « va »." },
+      { id: "12", sentence: "Tu vas prendre un peu <u>de café</u>.", answer: "Tu vas en prendre un peu.", alt: ["tu vas en prendre un peu"], tip: "Keep « un peu » at the end; place « en » before infinitive « prendre »." },
+      { id: "13", sentence: "Didier vient <u>du Canada</u>.", answer: "Didier en vient.", alt: ["didier en vient"], tip: "« venir de / du » (origin) → « en »." },
+      { id: "14", sentence: "Elle a peur <u>des serpents</u>.", answer: "Elle en a peur.", alt: ["elle en a peur"], tip: "« avoir peur de » → « en » goes before « a »." }
+    ];
+
+    // --- MODULE 1: PASSÉ COMPOSÉ QUIZ ---
+    const PC_QUIZ = [
+      { q: "Oui, je ___ (s'habituer + y) à la vie en France.", opts: ["m'y suis habitué", "me suis y habitué", "y me suis habitué", "m'y ai habitué"], ans: 0, why: "Pronominal verbs ALWAYS take « être » in Passé Composé! Order: je + m' + y + suis + habitué." },
+      { q: "Negative: Non, je ___ (ne...pas / s'habituer + y).", opts: ["ne m'y ai pas habitué", "ne m'y suis pas habitué", "n'y me suis pas habitué", "ne me suis pas y habitué"], ans: 1, why: "Negative pronominal + y: Subject + ne + reflexive + y + être + pas + past participle." },
+      { q: "Marie ___ (aller) à La Réunion l'année dernière.", opts: ["a allé", "est allé", "est allée", "a allée"], ans: 2, why: "« Aller » is a DR & MRS VANDERTRAMP verb → uses « être » + feminine agreement (-e) for Marie." },
+      { q: "Nous ___ (voir) un film incroyable hier soir.", opts: ["sommes vus", "avons vu", "avons vus", "sommes vu"], ans: 1, why: "« Voir » uses « avoir » (past participle: vu). No agreement when COD follows the verb." },
+      { q: "Tu es allé à Paris ? — Oui, j'___ (aller + y).", opts: ["y suis allé", "ai y allé", "suis y allé", "y ai allé"], ans: 0, why: "Formula: Subject + y + auxiliary (suis) + past participle (allé) → J'y suis allé." },
+      { q: "Les filles ___ (se lever) tôt ce matin.", opts: ["se sont levé", "ont levé", "se sont levées", "sont se levées"], ans: 2, why: "Pronominal verb « se lever » uses « être » and agrees with feminine plural subject « Les filles » (-ées)." }
+    ];
+
+    // --- MODULE 2: FUTUR SIMPLE & IMPARFAIT QUIZ ---
+    const FUTUR_IMPARFAIT_QUIZ = [
+      { q: "Demain, nous ___ (aller - futur simple) au cinéma.", opts: ["allons", "irons", "allions", "irions"], ans: 1, why: "« Aller » has the irregular Futur Simple stem « ir- » + ending « -ons » → irons." },
+      { q: "Quand j'___ (être - imparfait) petit, je jouais au football.", opts: ["serai", "étais", "ai été", "suis"], ans: 1, why: "« Être » is the ONLY verb with an irregular Imparfait stem: « ét- » + « -ais » → étais." },
+      { q: "L'été prochain, ils ___ (faire - futur simple) un voyage au Canada.", opts: ["feront", "faisaient", "fairent", "font"], ans: 0, why: "Irregular Futur Simple stem for « faire » is « fer- » + « -ont » → feront." },
+      { q: "Il ___ (pleuvoir - imparfait) quand nous sommes sortis.", opts: ["pleuvra", "a plu", "pleuvait", "pleut"], ans: 2, why: "Weather/background description in the past ALWAYS uses Imparfait → il pleuvait." },
+      { q: "Un jour, tu ___ (pouvoir - futur simple) parler français couramment.", opts: ["pourras", "pouvais", "peux", "pouvoiras"], ans: 0, why: "Irregular Futur Simple stem for « pouvoir » is « pourr- » + « -as » → pourras." },
+      { q: "Tous les dimanches, nous ___ (finir - imparfait) nos devoirs tôt.", opts: ["finirons", "finissions", "finissons", "avons fini"], ans: 1, why: "Habitual past action (« Tous les dimanches ») uses Imparfait. Nous stem of finir = finiss- + -ions → finissions." }
+    ];
+
+    // --- MODULE 4: COD & COI QUIZ ---
+    const COD_COI_QUIZ = [
+      { q: "Je regarde <u>ce film</u> ce soir. → Replace with COD:", opts: ["Je lui regarde ce soir.", "Je le regarde ce soir.", "J'y regarde ce soir.", "Je la regarde ce soir."], ans: 1, why: "« Regarder quelqu'un/quelque chose » is direct (no « à »). Masculine singular → « le »." },
+      { q: "Elle téléphone <u>à ses parents</u> chaque dimanche. → Replace with COI:", opts: ["Elle les téléphone.", "Elle y téléphone.", "Elle leur téléphone.", "Elle lui téléphone."], ans: 2, why: "« Téléphoner à » + people (plural) → COI « leur » (never takes -s!)." },
+      { q: "Tu connais <u>Marie et Sophie</u> ? — Oui, je ___ connais bien.", opts: ["leur", "les", "lui", "en"], ans: 1, why: "« Connaître » takes a direct object (COD). Plural → « les »." },
+      { q: "Ne réponds pas <u>à ton frère</u> ! →", opts: ["Ne y réponds pas !", "Ne le réponds pas !", "Ne lui réponds pas !", "Ne réponds-lui pas !"], ans: 2, why: "« Répondre à » + person (singular) → COI « lui ». In negative imperative, pronoun goes BEFORE the verb." },
+      { q: "J'ai écrit une lettre <u>à ma grand-mère</u>. → Replace COI:", opts: ["Je l'ai écrit une lettre.", "Je lui ai écrit une lettre.", "J'y ai écrit une lettre.", "Je leur ai écrit une lettre."], ans: 1, why: "« Écrire à » + 1 person (ma grand-mère) → « lui » before auxiliary « ai »." },
+      { q: "Avez-vous vu <u>la nouvelle pièce</u> ? — Oui, nous ___ avons vue !", opts: ["la", "l'", "lui", "en"], ans: 1, why: "COD feminine singular « la » elides to « l' » before vowel « avons ». Note agreement: « vue »!" }
+    ];
+
+    // --- MODULE 6: TRANSLATIONS (FR -> EN & EN -> FR) ---
+    const TRANSLATIONS_FR_EN = [
+      { fr: "Oui, je m'y suis habitué.", en: "Yes, I got used to it.", tag: "Pronominal + Y (PC)" },
+      { fr: "Non, je ne m'y suis pas habitué.", en: "No, I didn't get used to it.", tag: "Negative Pronominal + Y" },
+      { fr: "Le film qu'il a vu hier soir était passionnant.", en: "The movie that he saw last night was exciting / fascinating.", tag: "Pronom Relatif + PC + Imparfait" },
+      { fr: "Quand j'étais jeune, nous allions souvent à la plage.", en: "When I was young, we used to go / often went to the beach.", tag: "Imparfait" },
+      { fr: "L'année prochaine, j'irai en France pour mes études.", en: "Next year, I will go to France for my studies.", tag: "Futur Simple" },
+      { fr: "C'est le livre dont je t'ai parlé la semaine dernière.", en: "This is the book (that) I told you about last week.", tag: "Pronom Relatif (dont)" },
+      { fr: "Est-ce que tu as des frères ? — Oui, j'en ai deux.", en: "Do you have brothers? — Yes, I have two (of them).", tag: "Pronom EN" },
+      { fr: "Le directeur n'y a pas encore répondu.", en: "The director hasn't answered it yet.", tag: "Pronom Y (Passé Composé)" }
+    ];
+
+    const TRANSLATIONS_EN_FR = [
+      { en: "Yes, I went there yesterday.", fr: "Oui, j'y suis allé(e) hier.", tag: "Passé Composé + Y" },
+      { en: "Don't answer your brother! → Don't answer him!", fr: "Ne réponds pas à ton frère ! → Ne lui réponds pas !", tag: "COI + Negative Imperative" },
+      { en: "She is afraid of snakes. → She is afraid of them.", fr: "Elle a peur des serpents. → Elle en a peur.", tag: "Pronom EN" },
+      { en: "The city where I was born is very peaceful.", fr: "La ville où je suis né(e) est très calme / paisible.", tag: "Pronom Relatif (où)" },
+      { en: "Tomorrow, we will finish our project and we will celebrate.", fr: "Demain, nous finirons notre projet et nous célébrerons / ferons la fête.", tag: "Futur Simple" },
+      { en: "It was raining when I arrived at the station.", fr: "Il pleuvait quand je suis arrivé(e) à la gare.", tag: "Imparfait vs Passé Composé" },
+      { en: "I really need rest. → I really need it.", fr: "J'ai vraiment besoin de repos. → J'en ai vraiment besoin.", tag: "Pronom EN" },
+      { en: "I watched a French movie which made me laugh a lot.", fr: "J'ai regardé un film français qui m'a fait beaucoup rire.", tag: "Passé Composé + Qui" }
+    ];
+
+    // --- MODULE 7: READING COMPREHENSION PASSAGES ---
+    const READING_PASSAGES = [
+      {
+        id: 'passage1',
+        title: "Passage 1 : Un voyage inoubliable à La Réunion",
+        level: "Exam Standard • Passé Composé, Imparfait & Pronoms",
+        text: [
+          "L'été dernier, Léa est allée à La Réunion, une île française située dans l'océan Indien où il fait beau presque toute l'année. C'était la première fois qu'elle visitait un département d'outre-mer (DOM). Quand elle est arrivée, il faisait chaud et le soleil brillait.",
+          "Pendant deux semaines, elle a découvert des plages de sable magnifique et elle a fait de la randonnée près du volcan, le Piton de la Fournaise. Au début, la nourriture épicée l'a surprise, mais elle s'y est vite habituée ! Elle a goûté le « cari poulet », un plat traditionnel dont tout le monde parle.",
+          "Avant de partir, elle a acheté beaucoup de vanille pour sa famille ; elle en a rapporté dix gousses ! L'année prochaine, Léa retournera sur cette île avec ses parents parce qu'elle y a passé les meilleures vacances de sa vie."
+        ],
+        glossary: [
+          ["département d'outre-mer (DOM)", "French overseas department"],
+          ["faire de la randonnée", "to go hiking"],
+          ["s'y est vite habituée", "quickly got used to it"],
+          ["des gousses de vanille", "vanilla pods"]
+        ],
+        questions: [
+          { q: "Où se trouve l'île de La Réunion ?", opts: ["Dans l'océan Atlantique", "Dans l'océan Indien", "En mer Méditerranée", "Au Canada"], ans: 1 },
+          { q: "Quel temps faisait-il quand Léa est arrivée ?", opts: ["Il pleuvait beaucoup", "Il neigeait", "Il faisait chaud et le soleil brillait", "Il y avait du vent glacial"], ans: 2 },
+          { q: "Dans la phrase « elle s'y est vite habituée », que remplace le pronom « y » ?", opts: ["La plage", "La nourriture épicée", "Le volcan", "Sa famille"], ans: 1 },
+          { q: "Dans « elle en a rapporté dix gousses », que remplace le pronom « en » ?", opts: ["Des plats", "De la vanille", "Des photos", "Des amis"], ans: 1 },
+          { q: "Que fera Léa l'année prochaine ?", opts: ["Elle restera chez elle", "Elle ira au Mexique", "Elle retournera à La Réunion avec ses parents", "Elle passera son BAC"], ans: 2 }
+        ]
+      },
+      {
+        id: 'passage2',
+        title: "Passage 2 : La magie du cinéma français",
+        level: "Exam Standard • Culture, Cinéma & Futur Simple",
+        text: [
+          "La France est considérée comme le berceau du cinéma parce que les frères Lumière ont inventé le cinématographe en 1895 à Lyon. Aujourd'hui encore, les Français aiment beaucoup aller au cinéma : ils y vont très régulièrement, surtout le week-end.",
+          "Chaque année au mois de mai, la ville de Cannes accueille le célèbre Festival de Cannes, où des réalisateurs et des acteurs du monde entier présentent leurs nouveaux films. Le prix le plus prestigieux de ce festival est la Palme d'Or.",
+          "Hier soir, j'ai regardé « Intouchables », une comédie dramatique française que j'ai adorée. C'est l'histoire vraie d'une amitié entre deux hommes très différents. Si vous cherchez un film émouvant et drôle, vous l'aimerez certainement !"
+        ],
+        glossary: [
+          ["le berceau", "the birthplace / cradle"],
+          ["accueille", "hosts / welcomes"],
+          ["réalisateurs", "film directors"],
+          ["émouvant", "moving / touching"]
+        ],
+        questions: [
+          { q: "Qui a inventé le cinématographe en 1895 ?", opts: ["Les frères Lumière", "Victor Hugo", "Gustave Eiffel", "Marie Curie"], ans: 0 },
+          { q: "En quel mois a lieu le Festival de Cannes ?", opts: ["En juillet", "En janvier", "En mai", "En décembre"], ans: 2 },
+          { q: "Comment s'appelle le prix le plus prestigieux du Festival de Cannes ?", opts: ["L'Oscar", "Le César", "La Palme d'Or", "Le Lion d'Or"], ans: 2 },
+          { q: "Dans « ils y vont très régulièrement », que remplace « y » ?", opts: ["À Lyon", "À Cannes", "Au cinéma", "En France"], ans: 2 }
+        ]
+      }
+    ];
+
+    // --- MODULE 9: CIVILISATION FRANÇAISE QUIZ ---
+    const CIVILISATION_QUIZ = [
+      { q: "Pourquoi appelle-t-on souvent la France « l'Hexagone » ?", opts: ["Parce qu'elle a 6 rois", "À cause de sa forme géographique à 6 côtés", "Parce qu'elle a 6 fleuves", "Parce qu'il y a 6 langues"], ans: 1, why: "Mainland France roughly resembles a six-sided polygon (Hexagone)." },
+      { q: "Que célèbre-t-on le 14 juillet en France ?", opts: ["La Fête de la Musique", "La Fête Nationale (Prise de la Bastille, 1789)", "Noël", "La Fête du Travail"], ans: 1, why: "July 14, 1789 marks the Storming of the Bastille — France's National Day." },
+      { q: "Quelle est la devise (motto) de la République française ?", opts: ["Paix, Amour, Unité", "Liberté, Égalité, Fraternité", "Force, Honneur, Patrie", "Travail, Famille, Justice"], ans: 1, why: "Liberty, Equality, Fraternity — adopted after the French Revolution." },
+      { q: "Qu'est-ce que le « BAC » (Baccalauréat) en France ?", opts: ["Un musée à Paris", "L'examen national à la fin du lycée pour entrer à l'université", "Un plat traditionnel", "Un fleuve français"], ans: 1, why: "Passed at the end of Lycée (around age 18), granting entry to university." },
+      { q: "Quelle fête a lieu chaque année le 21 juin avec des concerts gratuits dans les rues ?", opts: ["Le Tour de France", "Le Festival de Cannes", "La Fête de la Musique", "Le Mardi Gras"], ans: 2, why: "Created in 1982, La Fête de la Musique celebrates the summer solstice on June 21." },
+      { q: "Quel est le plus long fleuve de France ?", opts: ["La Seine", "La Loire", "Le Rhône", "La Garonne"], ans: 1, why: "La Loire (1,006 km) is France's longest river, famous for its châteaux!" },
+      { q: "La Réunion, la Guadeloupe et la Martinique sont des...", opts: ["Villes de Paris", "DROM / DOM (Départements d'outre-mer)", "Montagnes des Alpes", "Quartiers de Lyon"], ans: 1, why: "They are French Overseas Departments and Regions (DROM/DOM)." },
+      { q: "Qu'est-ce que « La Francophonie » ?", opts: ["La monnaie française", "L'ensemble des pays et personnes qui parlent français dans le monde", "Une chaîne de télévision", "Un monument parisien"], ans: 1, why: "Over 300 million French speakers across 5 continents belong to La Francophonie." },
+      { q: "Quel musée célèbre abrite « La Joconde » (Mona Lisa) ?", opts: ["Le Musée d'Orsay", "Le Centre Pompidou", "Le Musée du Louvre", "Le Château de Versailles"], ans: 2, why: "The Louvre in Paris is the world's most visited art museum." },
+      { q: "Qui a inventé le cinématographe en 1895 ?", opts: ["Louis Pasteur", "Les frères Lumière", "Napoléon Bonaparte", "Claude Monet"], ans: 1, why: "Auguste and Louis Lumière held the first public film screening in Paris in 1895." }
+    ];
+
+    // --- BONUS: FULL MOCK EXAM (20 MIXED QUESTIONS ACROSS ALL 9 TOPICS) ---
+    const MOCK_EXAM_QUESTIONS = [
+      { topic: "Passé Composé + Y", q: "Tu t'es habitué à ton nouveau travail ? — Oui, ___.", opts: ["je me suis y habitué", "je m'y suis habitué", "je m'y ai habitué", "j'y me suis habitué"], ans: 1 },
+      { topic: "Passé Composé + Y (Nég)", q: "Negative of « Je m'y suis habitué »:", opts: ["Je ne m'y suis pas habitué.", "Je ne me suis pas y habitué.", "Je n'y me suis pas habitué.", "Je ne m'y ai pas habitué."], ans: 0 },
+      { topic: "Passé Composé", q: "Elles ___ (partir) tôt ce matin.", opts: ["ont parti", "sont parti", "sont parties", "ont parties"], ans: 2 },
+      { topic: "Futur Simple", q: "Demain, je ___ (voir) mes amis au café.", opts: ["voirai", "verrai", "voyais", "vois"], ans: 1 },
+      { topic: "Imparfait", q: "Autrefois, nous ___ (habiter) près de la mer.", opts: ["habiterons", "avons habité", "habitions", "habitons"], ans: 2 },
+      { topic: "Futur Simple", q: "Ils ___ (avoir) de bonnes notes à l'examen.", opts: ["auront", "avaient", "ont eu", "avoiront"], ans: 0 },
+      { topic: "Pronom Relatif", q: "La plage de sable ___ Marie a découverte était magnifique.", opts: ["qui", "que", "où", "dont"], ans: 1 },
+      { topic: "Pronom Relatif", q: "C'est le livre ___ je parle.", opts: ["qui", "que", "où", "dont"], ans: 3 },
+      { topic: "Pronom Relatif", q: "L'année ___ Pierre est allé au Mexique était inoubliable.", opts: ["qui", "que", "où", "dont"], ans: 2 },
+      { topic: "Pronom Relatif", q: "Sanne lit un livre ___ est très intéressant.", opts: ["qui", "que", "où", "dont"], ans: 0 },
+      { topic: "COD / COI", q: "Ne réponds pas à ton frère ! →", opts: ["Ne y réponds pas !", "Ne lui réponds pas !", "Ne le réponds pas !", "Ne en réponds pas !"], ans: 1 },
+      { topic: "COD / COI", q: "J'invite mes amis chez moi. → Je ___ invite chez moi.", opts: ["leur", "lui", "les", "en"], ans: 2 },
+      { topic: "Y / EN", q: "Elle a peur des serpents. → Elle ___ a peur.", opts: ["y", "en", "les", "leur"], ans: 1 },
+      { topic: "Y / EN", q: "Elle croit en l'avenir. → Elle ___ croit vraiment.", opts: ["en", "le", "y", "lui"], ans: 2 },
+      { topic: "Y / EN", q: "Aujourd'hui il n'y a pas de vent. → Aujourd'hui il ___.", opts: ["n'y a pas en", "n'en y a pas", "n'y en a pas", "n'y a en pas"], ans: 2 },
+      { topic: "Y / EN", q: "Michel ne va plus penser à son concours. →", opts: ["Michel ne va plus y penser.", "Michel n'y va plus penser.", "Michel ne va y plus penser.", "Michel ne va plus en penser."], ans: 0 },
+      { topic: "Translation", q: "Translate: « She will come back from her trip. » → Replace 'from her trip':", opts: ["Elle va y revenir.", "Elle va en revenir.", "Elle en va revenir.", "Elle y va revenir."], ans: 1 },
+      { topic: "Writing Vocab", q: "Which phrase means « The movie takes place in Paris »?", opts: ["Le film se passe à Paris.", "Le film fait à Paris.", "Le film a lieu de Paris.", "Le film est passé Paris."], ans: 0 },
+      { topic: "Civilisation", q: "What is the top prize awarded at the Festival de Cannes?", opts: ["Le Baccalauréat", "La Palme d'Or", "La Tour d'Or", "La Marseillaise"], ans: 1 },
+      { topic: "Civilisation", q: "When is France's National Day (Fête Nationale)?", opts: ["21 juin", "1er mai", "14 juillet", "11 novembre"], ans: 2 }
+    ];
+
+    // =========================================================================
+    // 4. HELPER UTILITIES
+    // =========================================================================
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[’'`]/g, "'")
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([!?.])/g, '$1')
+        .replace(/[.!?]+$/g, '');
+    }
+
+    function stripAccents(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function insertAccent(targetId, char) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const start = el.selectionStart || el.value.length;
+      const end = el.selectionEnd || el.value.length;
+      el.value = el.value.substring(0, start) + char + el.value.substring(end);
+      el.focus();
+      el.selectionStart = el.selectionEnd = start + char.length;
+      el.dispatchEvent(new Event('input'));
+    }
+
+    // Track last focused input for worksheet accent bar
+    let lastFocusedInputId = null;
+    function insertAccentToLastInput(char) {
+      if (!lastFocusedInputId) {
+        showToast('Click inside a text box first, then tap an accent!', 'info');
+        return;
+      }
+      insertAccent(lastFocusedInputId, char);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard! 📋', 'success');
+      } catch (e) {
+        showToast('Could not copy text.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 5. SIDEBAR & PROGRESS RENDERING
+    // =========================================================================
+    function updateProgressUI() {
+      const trackable = NAV_ITEMS.filter(n => n.trackable);
+      const doneCount = trackable.filter(n => appState.completedTopics[n.id]).length;
+      const pct = Math.round((doneCount / trackable.length) * 100);
+
+      const bar = document.getElementById('sidebar-progress-bar');
+      const txt = document.getElementById('sidebar-progress-text');
+      const mobPill = document.getElementById('mobile-progress-pill');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `${doneCount} / ${trackable.length} done (${pct}%)`;
+      if (mobPill) mobPill.textContent = `${pct}%`;
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.innerHTML = NAV_ITEMS.map(item => {
+        const isActive = appState.activeTab === item.id;
+        const isDone = appState.completedTopics[item.id];
+        return `
+          <button
+            onclick="navigateTo('${item.id}')"
+            class="w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left text-sm font-medium transition-all ${
+              isActive
+                ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/25'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80'
+            }"
+          >
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${item.num
+                ? `<span class="w-5 h-5 rounded-md text-[11px] font-bold flex items-center justify-center shrink-0 ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : isDone
+                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
+                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                  }">${isDone && !isActive ? '✓' : item.num}</span>`
+                : `<i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>`
+              }
+              <span class="truncate">${item.label}</span>
+            </div>
+            ${item.badge ? `<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md shrink-0 ${
+              isActive ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+            }">${item.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+      updateProgressUI();
+    }
+
+    function openMobileMenu() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobile-overlay').classList.remove('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobile-overlay').classList.add('hidden');
+    }
+
+    function navigateTo(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      closeMobileMenu();
+      renderSidebar();
+      renderActiveSection();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reusable Header Banner for each Module
+    function moduleHeader(num, title, subtitle, topicId) {
+      const done = !!appState.completedTopics[topicId];
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
+              <span>Syllabus Topic ${num}</span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">${title}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">${subtitle}</p>
+          </div>
+          <button
+            onclick="markTopicComplete('${topicId}', ${!done}); renderActiveSection();"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition shrink-0 ${
+              done
+                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                : 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 shadow-sm'
+            }"
+          >
+            <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+            <span>${done ? 'Mastered ✓' : 'Mark Exam-Ready'}</span>
+          </button>
+        </div>
+      `;
+    }
+
+    // Reusable Multiple-Choice Quiz Renderer
+    function renderMCQBlock(quizId, title, questions) {
+      return `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="zap" class="w-5 h-5 text-amber-500"></i> ${title}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Select an answer to get instant feedback & grammar rules.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="${quizId}-score" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0 / ${questions.length}</span>
+              <button onclick="resetMCQ('${quizId}')" class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Reset</button>
+            </div>
+          </div>
+          <div id="${quizId}-container" class="space-y-4">
+            ${questions.map((item, qIdx) => `
+              <div id="${quizId}-q-${qIdx}" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="flex items-start gap-2.5 mb-3">
+                  <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${qIdx + 1}</span>
+                  <div class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">
+                    ${item.topic ? `<span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mr-2">${item.topic}</span>` : ''}
+                    ${item.q}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-8">
+                  ${item.opts.map((opt, oIdx) => `
+                    <button
+                      onclick="answerMCQ('${quizId}', ${qIdx}, ${oIdx}, ${item.ans})"
+                      data-opt="${oIdx}"
+                      class="mcq-opt-${quizId}-${qIdx} text-left px-3.5 py-2.5 rounded-xl text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-blue-400 dark:hover:border-blue-500 transition"
+                    >
+                      <span class="font-bold text-slate-400 mr-2">${String.fromCharCode(65 + oIdx)}.</span>${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="${quizId}-fb-${qIdx}" class="hidden mt-3 sm:ml-8 text-xs sm:text-sm p-3 rounded-xl"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    const mcqState = {};
+    const MCQ_LOOKUP = {
+      'pc-quiz': PC_QUIZ,
+      'fi-quiz': FUTUR_IMPARFAIT_QUIZ,
+      'cod-quiz': COD_COI_QUIZ,
+      'civ-quiz': CIVILISATION_QUIZ,
+      'mock-quiz': MOCK_EXAM_QUESTIONS,
+      'read-p1': READING_PASSAGES[0].questions,
+      'read-p2': READING_PASSAGES[1].questions
+    };
+
+    function answerMCQ(quizId, qIdx, selectedIdx, correctIdx) {
+      if (!mcqState[quizId]) mcqState[quizId] = {};
+      if (mcqState[quizId][qIdx] !== undefined) return; // already answered
+      mcqState[quizId][qIdx] = selectedIdx === correctIdx;
+
+      const btns = document.querySelectorAll(`.mcq-opt-${quizId}-${qIdx}`);
+      btns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-blue-400', 'dark:hover:border-blue-500');
+        if (idx === correctIdx) {
+          btn.classList.add('!bg-emerald-50', 'dark:!bg-emerald-950/60', '!border-emerald-500', '!text-emerald-800', 'dark:!text-emerald-200');
+        } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
+          btn.classList.add('!bg-rose-50', 'dark:!bg-rose-950/60', '!border-rose-500', '!text-rose-800', 'dark:!text-rose-200');
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById(`${quizId}-fb-${qIdx}`);
+      const qObj = MCQ_LOOKUP[quizId]?.[qIdx];
+      const isRight = selectedIdx === correctIdx;
+      fb.classList.remove('hidden');
+      fb.className = `mt-3 sm:ml-8 text-xs sm:text-sm p-3 rounded-xl ${
+        isRight
+          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800'
+          : 'bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-800'
+      }`;
+      fb.innerHTML = `<strong>${isRight ? 'Très bien ! ✓' : 'Not quite ✗'}</strong> ${qObj?.why ? '— ' + qObj.why : ''}`;
+
+      // Update Score
+      const total = MCQ_LOOKUP[quizId].length;
+      const correctCount = Object.values(mcqState[quizId]).filter(Boolean).length;
+      const answeredCount = Object.keys(mcqState[quizId]).length;
+      const scoreEl = document.getElementById(`${quizId}-score`);
+      if (scoreEl) scoreEl.textContent = `${correctCount} / ${total}`;
+
+      if (answeredCount === total) {
+        appState.quizScores[quizId] = `${correctCount}/${total}`;
+        saveState();
+        showToast(`Quiz complete! You scored ${correctCount}/${total} 🎯`, correctCount >= total * 0.7 ? 'success' : 'info');
+      }
+    }
+
+    function resetMCQ(quizId) {
+      mcqState[quizId] = {};
+      renderActiveSection();
+    }
+
+    // =========================================================================
+    // 6. SECTION RENDERERS
+    // =========================================================================
+
+    function renderActiveSection() {
+      const container = document.getElementById('content-area');
+      container.classList.remove('fade-in');
+      void container.offsetWidth; // trigger reflow for animation
+      container.classList.add('fade-in');
+
+      switch (appState.activeTab) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'passe_compose': container.innerHTML = renderPasseCompose(); break;
+        case 'futur_imparfait': container.innerHTML = renderFuturImparfait(); break;
+        case 'pronom_relatif': container.innerHTML = renderPronomRelatif(); break;
+        case 'cod_coi': container.innerHTML = renderCodCoi(); break;
+        case 'y_en': container.innerHTML = renderYEn(); break;
+        case 'translations': container.innerHTML = renderTranslations(); break;
+        case 'reading': container.innerHTML = renderReading(); break;
+        case 'writing': container.innerHTML = renderWriting(); break;
+        case 'civilisation': container.innerHTML = renderCivilisation(); break;
+        case 'mock_exam': container.innerHTML = renderMockExam(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+      lucide.createIcons();
+    }
+
+    // --- 0. DASHBOARD ---
+    function renderDashboard() {
+      const syllabusCards = [
+        { id: 'passe_compose', num: 1, title: 'Passé Composé', desc: 'Avoir vs Être, VANDERTRAMP, Pronominal + Y rules.', color: 'blue' },
+        { id: 'futur_imparfait', num: 2, title: 'Futur Simple & Imparfait', desc: 'Stems, irregulars, endings & timeline usage.', color: 'indigo' },
+        { id: 'pronom_relatif', num: 3, title: 'Pronom Relatif (qui, que, où, dont)', desc: 'Includes all 12 exact questions from your class slide!', color: 'violet', highlight: 'Slide Practice' },
+        { id: 'cod_coi', num: 4, title: 'COD & COI', desc: 'le/la/les vs lui/leur, placement & imperative traps.', color: 'sky' },
+        { id: 'y_en', num: 5, title: 'Pronoms Y & EN', desc: 'Includes BOTH uploaded worksheets (17 + 17 exercises)!', color: 'rose', highlight: '2 Worksheets Included' },
+        { id: 'translations', num: 6, title: 'Translations (FR ↔ EN)', desc: 'Flip-card drills covering key exam grammar structures.', color: 'teal' },
+        { id: 'reading', num: 7, title: 'Reading Comprehension', desc: '2 exam-style passages with glossaries & MCQs.', color: 'amber' },
+        { id: 'writing', num: 8, title: 'Writing Comprehension', desc: 'Full guide & model essay: « Décrivez un film que vous avez vu récemment ».', color: 'emerald', highlight: 'Exact Exam Topic' },
+        { id: 'civilisation', num: 9, title: 'Civilisation Française', desc: 'Geography, Cannes, BAC, 14 Juillet, DOM-TOM & quiz.', color: 'orange' }
+      ];
+
+      return `
+        <!-- Hero Banner -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white p-6 sm:p-8 mb-6 shadow-lg">
+          <div class="absolute -right-10 -top-10 w-52 h-52 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-52 h-52 rounded-full bg-rose-500/20 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide mb-3">
+                <span>🇫🇷 Semester 5 • End-Sem Exam 2026</span>
+              </div>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+                Your Complete French Revision Studio
+              </h1>
+              <p class="text-slate-300 text-sm sm:text-base mt-2.5 leading-relaxed">
+                Every syllabus topic, your exact class worksheets (<strong class="text-white">Y/EN</strong> & <strong class="text-white">Qui/Que/Où/Dont</strong>), and your essay topic (<strong class="text-white">Décrivez un film</strong>) turned into interactive exam drills.
+              </p>
+              <div class="flex flex-wrap gap-3 mt-5">
+                <button onclick="navigateTo('y_en')" class="px-4 py-2.5 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:bg-blue-50 transition flex items-center gap-2 shadow-sm">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-rose-600"></i> Practice Y & EN Sheets
+                </button>
+                <button onclick="navigateTo('mock_exam')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition flex items-center gap-2">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i> Take 20-Q Mock Exam
+                </button>
+              </div>
+            </div>
+            <!-- Must-Know Formula Box directly from user notes -->
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 md:w-80 shrink-0">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-1.5 mb-2">
+                <i data-lucide="star" class="w-3.5 h-3.5"></i> High-Yield Exam Formula
+              </div>
+              <p class="text-xs text-slate-200 mb-2"><strong>Passé Composé + Y:</strong><br/>Subject + <span class="text-amber-300 font-bold">y</span> + aux (avoir/être) + PP</p>
+              <div class="space-y-1.5 text-xs bg-slate-950/50 rounded-xl p-3 font-mono">
+                <div class="text-emerald-300">✓ Oui, je m’y suis habitué.</div>
+                <div class="text-rose-300">✗ Non, je ne m’y suis pas habitué.</div>
+              </div>
+              <p class="text-[11px] text-slate-300 mt-2">Pronominal verbs <u>always</u> use <strong>être</strong> in the passé composé!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9 Syllabus Topics Grid -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Sem 5 Syllabus Roadmap</h2>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Click any card to study & practice</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${syllabusCards.map(card => {
+            const done = !!appState.completedTopics[card.id];
+            return `
+              <div
+                onclick="navigateTo('${card.id}')"
+                class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border ${done ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800'} p-5 hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="w-8 h-8 rounded-xl ${done ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'} font-bold text-sm flex items-center justify-center">
+                      ${done ? '✓' : card.num}
+                    </span>
+                    ${card.highlight ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">${card.highlight}</span>` : ''}
+                  </div>
+                  <h3 class="font-bold text-base text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">${card.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">${card.desc}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold">
+                  <span class="${done ? 'text-emerald-600 dark:text-emerald-400' : 'text-blue-600 dark:text-blue-400'}">${done ? 'Exam-Ready ✓' : 'Start Revision →'}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- 1. PASSÉ COMPOSÉ ---
+    function renderPasseCompose() {
+      const vandertramp = [
+        ['D', 'Devenir', 'devenu'], ['R', 'Revenir', 'revenu'],
+        ['M', 'Monter', 'monté'], ['R', 'Rester', 'resté'], ['S', 'Sortir', 'sorti'],
+        ['V', 'Venir', 'venu'], ['A', 'Aller', 'allé'], ['N', 'Naître', 'né'],
+        ['D', 'Descendre', 'descendu'], ['E', 'Entrer', 'entré'], ['R', 'Rentrer', 'rentré'],
+        ['T', 'Tomber', 'tombé'], ['R', 'Retourner', 'retourné'], ['A', 'Arriver', 'arrivé'],
+        ['M', 'Mourir', 'mort'], ['P', 'Partir', 'parti']
+      ];
+      const irregulars = [
+        ['avoir', 'eu'], ['être', 'été'], ['faire', 'fait'], ['voir', 'vu'],
+        ['prendre', 'pris'], ['mettre', 'mis'], ['lire', 'lu'], ['écrire', 'écrit'],
+        ['dire', 'dit'], ['boire', 'bu'], ['pouvoir', 'pu'], ['vouloir', 'voulu'],
+        ['devoir', 'dû'], ['savoir', 'su'], ['connaître', 'connu'], ['ouvrir', 'ouvert']
+      ];
+
+      return `
+        ${moduleHeader(1, 'Le Passé Composé', 'Completed past actions, avoir vs être, and pronominal verbs with Y.', 'passe_compose')}
+
+        <!-- Spotlight Card from User's Notes -->
+        <div class="rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/50 dark:to-indigo-950/50 border border-blue-200 dark:border-blue-800 p-5 sm:p-6 mb-6">
+          <h3 class="font-bold text-base sm:text-lg text-blue-900 dark:text-blue-200 flex items-center gap-2 mb-3">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i> Key Exam Focus: Pronominal Verbs & « Y » in Passé Composé
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-blue-100 dark:border-slate-800">
+              <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mb-1">General Formula with « Y »</div>
+              <p class="font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 bg-slate-100 dark:bg-slate-800 p-2.5 rounded-lg">
+                Subject + y + auxiliary (avoir / être) + past participle
+              </p>
+              <ul class="mt-2.5 space-y-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <li>• <em>J'<strong>y ai</strong> pensé.</em> (I thought about it.)</li>
+                <li>• <em>Le directeur n'<strong>y a</strong> pas répondu.</em></li>
+                <li>• <em>Nous <strong>y sommes</strong> allés.</em> (We went there.)</li>
+              </ul>
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-blue-100 dark:border-slate-800">
+              <div class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400 mb-1">Pronominal Verbs (ALWAYS use ÊTRE!)</div>
+              <div class="space-y-2 mt-2">
+                <div class="p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+                  <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">Affirmative:</span><br/>
+                  <strong class="text-slate-900 dark:text-white">Oui, je m’y suis habitué.</strong> <span class="text-xs text-slate-500">(Yes, I got used to it.)</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+                  <span class="text-xs font-bold text-rose-700 dark:text-rose-300">Negative:</span><br/>
+                  <strong class="text-slate-900 dark:text-white">Non, je ne m’y suis pas habitué.</strong> <span class="text-xs text-slate-500">(No, I didn’t get used to it.)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formation & Regular Endings -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-base mb-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Regular Past Participles</h3>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span><strong>-ER</strong> verbs (parler)</span><span class="font-mono font-bold text-blue-600 dark:text-blue-400">-é (parlé)</span></div>
+              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span><strong>-IR</strong> verbs (finir)</span><span class="font-mono font-bold text-blue-600 dark:text-blue-400">-i (fini)</span></div>
+              <div class="flex justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60"><span><strong>-RE</strong> verbs (vendre)</span><span class="font-mono font-bold text-blue-600 dark:text-blue-400">-u (vendu)</span></div>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-3"><strong>Agreement Rule:</strong> With <strong>être</strong>, the past participle agrees in gender & number with the subject (<em>+e, +s, +es</em>). With <strong>avoir</strong>, it agrees ONLY if a COD comes BEFORE the verb (e.g., <em>la plage que Marie a découvert<strong>e</strong></em>).</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-base mb-3 flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Must-Know Irregular Past Participles</h3>
+            <div class="grid grid-cols-2 gap-1.5 text-xs sm:text-sm">
+              ${irregulars.map(([v, pp]) => `
+                <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/60">
+                  <span class="text-slate-600 dark:text-slate-300">${v}</span>
+                  <strong class="text-slate-900 dark:text-white">${pp}</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- DR & MRS VANDERTRAMP Grid -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 mb-6">
+          <h3 class="font-bold text-base mb-1">Verbs Taking « ÊTRE » (DR & MRS VANDERTRAMP + All Reflexive Verbs)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Remember to add <strong>-e / -s / -es</strong> to match the subject!</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${vandertramp.map(([letter, verb, pp]) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-bold text-xs flex items-center justify-center shrink-0">${letter}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-900 dark:text-white truncate">${verb}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">→ ${pp}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${renderMCQBlock('pc-quiz', 'Passé Composé & Pronominal + Y Practice', PC_QUIZ)}
+      `;
+    }
+
+    // --- 2. FUTUR SIMPLE & L'IMPARFAIT ---
+    function renderFuturImparfait() {
+      const futurIrreg = [
+        ['être', 'ser-'], ['avoir', 'aur-'], ['aller', 'ir-'], ['faire', 'fer-'],
+        ['pouvoir', 'pourr-'], ['vouloir', 'voudr-'], ['venir', 'viendr-'], ['voir', 'verr-'],
+        ['savoir', 'saur-'], ['devoir', 'devr-'], ['envoyer', 'enverr-'], ['falloir', 'il faudra']
+      ];
+      return `
+        ${moduleHeader(2, "Le Futur Simple & L'Imparfait", 'Master formations, irregular stems, and when to choose each tense.', 'futur_imparfait')}
+
+        <!-- Side-by-Side Comparison -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+          <!-- Futur Simple -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase mb-2">Future ("will do")</div>
+            <h3 class="font-serif text-xl font-bold mb-2">Le Futur Simple</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">
+              <strong>Formula:</strong> Infinitive (drop final <em>-e</em> for -RE verbs) + <span class="font-mono font-bold text-blue-600 dark:text-blue-400">-ai, -as, -a, -ons, -ez, -ont</span>
+            </p>
+            <div class="text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 mb-3 space-y-1">
+              <div>• <strong>parler</strong> → je parler<strong>ai</strong>, nous parler<strong>ons</strong></div>
+              <div>• <strong>finir</strong> → tu finir<strong>as</strong>, ils finir<strong>ont</strong></div>
+              <div>• <strong>prendre</strong> → il prendr<strong>a</strong>, vous prendr<strong>ez</strong></div>
+            </div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mb-2">High-Yield Irregular Stems:</div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs">
+              ${futurIrreg.map(([v, st]) => `
+                <div class="px-2 py-1.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 flex justify-between">
+                  <span>${v}</span><strong class="text-blue-700 dark:text-blue-300">${st}</strong>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- L'Imparfait -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <div class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-bold uppercase mb-2">Past Habit / Description ("used to / was doing")</div>
+            <h3 class="font-serif text-xl font-bold mb-2">L'Imparfait</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">
+              <strong>Formula:</strong> Present <em>nous</em> form minus <em>-ons</em> + <span class="font-mono font-bold text-amber-600 dark:text-amber-400">-ais, -ais, -ait, -ions, -iez, -aient</span>
+            </p>
+            <div class="text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl p-3 mb-3 space-y-1">
+              <div>• <strong>parler</strong> (nous parl<s>ons</s>) → je parl<strong>ais</strong></div>
+              <div>• <strong>finir</strong> (nous finiss<s>ons</s>) → nous finiss<strong>ions</strong></div>
+              <div>• <strong>faire</strong> (nous fais<s>ons</s>) → ils fais<strong>aient</strong></div>
+              <div class="text-rose-600 dark:text-rose-400 font-semibold">• ONLY Irregular Verb: <strong>être → ét-</strong> (j'étais, nous étions)</div>
+            </div>
+            <div class="text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">When to use Imparfait vs Passé Composé:</div>
+            <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1">
+              <li>✅ <strong>Descriptions & Weather:</strong> <em>Il faisait beau, la plage était belle.</em></li>
+              <li>✅ <strong>Past Habits:</strong> <em>Tous les étés, nous allions à la mer.</em></li>
+              <li>✅ <strong>Ongoing action interrupted by PC:</strong> <em>Je dorm<strong>ais</strong> (Imp) quand le téléphone <strong>a sonné</strong> (PC).</em></li>
+              <li>✅ <strong>Signal words:</strong> <em>toujours, souvent, chaque jour, autrefois, pendant que.</em></li>
+            </ul>
+          </div>
+        </div>
+
+        ${renderMCQBlock('fi-quiz', 'Futur Simple & Imparfait Practice Drill', FUTUR_IMPARFAIT_QUIZ)}
+      `;
+    }
+
+    // --- 3. PRONOM RELATIF (EXACT SLIDE WORKSHEET!) ---
+    function renderPronomRelatif() {
+      return `
+        ${moduleHeader(3, 'Le Pronom Relatif (qui, que, où, dont)', 'Quick decision rules + all 12 exact questions from your class slide!', 'pronom_relatif')}
+
+        <!-- 4-Card Cheat Sheet -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+          <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+            <div class="font-serif text-2xl font-bold text-blue-700 dark:text-blue-300">QUI</div>
+            <div class="text-xs font-bold uppercase text-blue-600 dark:text-blue-400 mt-0.5">Subject • + VERB</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Followed directly by a <strong>verb</strong>. Never elides to qu'!</p>
+            <p class="text-xs italic text-slate-500 mt-1.5">« un livre <strong>qui est</strong> intéressant »</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
+            <div class="font-serif text-2xl font-bold text-indigo-700 dark:text-indigo-300">QUE / QU'</div>
+            <div class="text-xs font-bold uppercase text-indigo-600 dark:text-indigo-400 mt-0.5">COD • + SUBJECT</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Followed by a <strong>subject + verb</strong>. Becomes <strong>qu'</strong> before a vowel.</p>
+            <p class="text-xs italic text-slate-500 mt-1.5">« le film <strong>qu'il</strong> a vu »</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+            <div class="font-serif text-2xl font-bold text-emerald-700 dark:text-emerald-300">OÙ</div>
+            <div class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 mt-0.5">Place / Time</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Means <strong>where</strong> (place) or <strong>when</strong> (time expression).</p>
+            <p class="text-xs italic text-slate-500 mt-1.5">« l'île <strong>où</strong> il fait beau » / « l'année <strong>où</strong>... »</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800">
+            <div class="font-serif text-2xl font-bold text-rose-700 dark:text-rose-300">DONT</div>
+            <div class="text-xs font-bold uppercase text-rose-600 dark:text-rose-400 mt-0.5">Replaces « DE »</div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2">Used with verbs taking <strong>de</strong>: <em>parler de, avoir besoin de, avoir peur de</em>.</p>
+            <p class="text-xs italic text-slate-500 mt-1.5">« le livre <strong>dont</strong> je parle »</p>
+          </div>
+        </div>
+
+        <!-- EXACT SLIDE WORKSHEET (12 QUESTIONS) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-900/50 dark:text-violet-300 mb-1">From Your Uploaded Slide</span>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Complétez les phrases suivantes avec qui, que, qu', où, dont</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="slide-rel-score" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800">Not checked yet</span>
+              <button onclick="checkSlideRelatif()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-xs">Check Answers</button>
+              <button onclick="revealSlideRelatif()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">Show All</button>
+              <button onclick="resetSlideRelatif()" class="px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-xs font-semibold transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${SLIDE_RELATIF_QUESTIONS.map(q => `
+              <div id="slide-rel-row-${q.id}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 transition">
+                <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base">
+                  <span class="w-6 h-6 rounded-lg bg-violet-100 dark:bg-violet-900/50 text-violet-700 dark:text-violet-300 text-xs font-bold flex items-center justify-center shrink-0">${q.id}</span>
+                  <span>${q.before}</span>
+                  <select id="slide-rel-sel-${q.id}" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm font-bold text-blue-700 dark:text-blue-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                    <option value="">-- choose --</option>
+                    <option value="qui">qui</option>
+                    <option value="que">que</option>
+                    <option value="qu'">qu'</option>
+                    <option value="où">où</option>
+                    <option value="dont">dont</option>
+                  </select>
+                  <span>${q.after}</span>
+                </div>
+                <div id="slide-rel-fb-${q.id}" class="hidden mt-2 text-xs pl-8"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkSlideRelatif() {
+      let score = 0;
+      SLIDE_RELATIF_QUESTIONS.forEach(q => {
+        const sel = document.getElementById(`slide-rel-sel-${q.id}`);
+        const row = document.getElementById(`slide-rel-row-${q.id}`);
+        const fb = document.getElementById(`slide-rel-fb-${q.id}`);
+        const val = sel.value;
+        const isCorrect = q.answer.includes(val);
+        if (isCorrect) score++;
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/50', 'dark:bg-emerald-950/20', 'border-rose-400', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+        fb.classList.remove('hidden');
+
+        if (isCorrect) {
+          row.classList.add('border-emerald-400', 'bg-emerald-50/50', 'dark:bg-emerald-950/20');
+          fb.className = 'mt-2 text-xs pl-8 text-emerald-700 dark:text-emerald-300 font-medium';
+          fb.innerHTML = `✓ Correct! ${q.preferred && val !== q.preferred ? `(Tip: « <strong>${q.preferred}</strong> » is preferred before a vowel!) ` : ''}${q.explanation}`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/50', 'dark:bg-rose-950/20');
+          fb.className = 'mt-2 text-xs pl-8 text-rose-700 dark:text-rose-300 font-medium';
+          fb.innerHTML = `✗ Answer: <strong>${q.preferred || q.answer[0]}</strong> — ${q.explanation}`;
+        }
+      });
+      document.getElementById('slide-rel-score').textContent = `Score: ${score} / ${SLIDE_RELATIF_QUESTIONS.length}`;
+      showToast(`Slide Quiz Checked: ${score}/${SLIDE_RELATIF_QUESTIONS.length}!`, score >= 10 ? 'success' : 'info');
+      if (score === SLIDE_RELATIF_QUESTIONS.length) markTopicComplete('pronom_relatif', true);
+    }
+
+    function revealSlideRelatif() {
+      SLIDE_RELATIF_QUESTIONS.forEach(q => {
+        const sel = document.getElementById(`slide-rel-sel-${q.id}`);
+        sel.value = q.preferred || q.answer[0];
+      });
+      checkSlideRelatif();
+    }
+
+    function resetSlideRelatif() {
+      renderActiveSection();
+    }
+
+    // --- 4. COD & COI ---
+    function renderCodCoi() {
+      return `
+        ${moduleHeader(4, 'COD & COI (Direct & Indirect Object Pronouns)', 'Know when to use le/la/les vs lui/leur, placement rules, and double pronoun order.', 'cod_coi')}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-base text-blue-700 dark:text-blue-400 mb-2">COD (Complément d'Objet Direct)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">Answers <strong>Qui ?</strong> or <strong>Quoi ?</strong> (NO preposition before the noun!)</p>
+            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+              <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40"><strong>me / m'</strong> → me</div>
+              <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40"><strong>nous</strong> → us</div>
+              <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40"><strong>te / t'</strong> → you</div>
+              <div class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/40"><strong>vous</strong> → you</div>
+              <div class="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 font-semibold"><strong>le / la / l'</strong> → him/her/it</div>
+              <div class="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-900/50 font-semibold"><strong>les</strong> → them</div>
+            </div>
+            <p class="text-xs text-slate-500">Verbs: <em>aimer, voir, regarder, écouter, connaître, inviter, prendre, lire</em>.</p>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+            <h3 class="font-bold text-base text-rose-700 dark:text-rose-400 mb-2">COI (Complément d'Objet Indirect)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mb-3">Answers <strong>À qui ?</strong> (Always <strong>à + PERSON</strong>!)</p>
+            <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><strong>me / m'</strong> → to me</div>
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><strong>nous</strong> → to us</div>
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><strong>te / t'</strong> → to you</div>
+              <div class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/40"><strong>vous</strong> → to you</div>
+              <div class="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-900/50 font-semibold"><strong>lui</strong> → to him / to her</div>
+              <div class="p-2.5 rounded-xl bg-rose-100 dark:bg-rose-900/50 font-semibold"><strong>leur</strong> → to them (NO -s!)</div>
+            </div>
+            <p class="text-xs text-slate-500">Verbs: <em>parler à, téléphoner à, répondre à, écrire à, donner à, offrir à, dire à</em>.</p>
+          </div>
+        </div>
+
+        <!-- Golden Order Chart -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 mb-6 overflow-x-auto">
+          <h3 class="font-bold text-base mb-3">Universal Pronoun Order Before the Verb</h3>
+          <div class="flex items-center gap-2 min-w-[540px] text-center text-xs font-bold">
+            <div class="flex-1 p-3 rounded-xl bg-slate-100 dark:bg-slate-800">1. me / te / se<br/>nous / vous</div>
+            <span class="text-slate-400">→</span>
+            <div class="flex-1 p-3 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200">2. le / la / l'<br/>les (COD)</div>
+            <span class="text-slate-400">→</span>
+            <div class="flex-1 p-3 rounded-xl bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200">3. lui<br/>leur (COI)</div>
+            <span class="text-slate-400">→</span>
+            <div class="flex-1 p-3 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">4. Y<br/>(à + thing/place)</div>
+            <span class="text-slate-400">→</span>
+            <div class="flex-1 p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">5. EN<br/>(de / quantity)</div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-3">
+            <strong>Placement Rule:</strong> Present/Imparfait → before verb (<em>Je <strong>lui</strong> parle</em>). Futur proche → before infinitive (<em>Je vais <strong>le</strong> voir</em>). Passé Composé → before auxiliary (<em>Je <strong>l'</strong>ai vu</em>). Negative Imperative → before verb (<em>Ne <strong>lui</strong> réponds pas !</em>).
+          </p>
+        </div>
+
+        ${renderMCQBlock('cod-quiz', 'COD vs COI Practice Drill', COD_COI_QUIZ)}
+      `;
+    }
+
+    // --- 5. Y & EN (SUPERCHARGED WITH BOTH UPLOADED WORKSHEETS!) ---
+    function renderYEn() {
+      const accents = ['é', 'è', 'ê', 'à', 'ç', 'ô', 'ù', "'"];
+      return `
+        ${moduleHeader(5, 'Les Pronoms Y & EN', 'Complete grammar rules + interactive drills for BOTH of your uploaded worksheets!', 'y_en')}
+
+        <!-- Quick Rules Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif text-2xl font-bold text-amber-700 dark:text-amber-300">Pronom « Y »</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-200/70 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200">à / en / dans / chez</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>1️⃣ <strong>Places:</strong> <em>au Canada, à la plage, dans la classe, en France</em> → <strong>y</strong></li>
+              <li>2️⃣ <strong>à / en + THING or IDEA:</strong> <em>penser à, s'intéresser à, répondre à (une question), assister à, croire en, s'habituer à</em> → <strong>y</strong></li>
+              <li class="text-rose-700 dark:text-rose-300 font-semibold">⚠️ NEVER for people! (<em>répondre à ton frère → lui</em>)</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-serif text-2xl font-bold text-emerald-700 dark:text-emerald-300">Pronom « EN »</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-200/70 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200">de / du / de la / des</span>
+            </div>
+            <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 dark:text-slate-300">
+              <li>1️⃣ <strong>de + THING / ORIGIN:</strong> <em>parler de, avoir besoin de, avoir peur de, revenir de, venir du Canada</em> → <strong>en</strong></li>
+              <li>2️⃣ <strong>Partitives & Quantities:</strong> <em>du café, des fruits, trop de pain, un peu de café</em> → <strong>en</strong></li>
+              <li>💡 <strong>Keep quantity words</strong> at the end! (<em>Elle <strong>en</strong> mange <strong>trop</strong></em> / <em>J'<strong>en</strong> ai <strong>plusieurs</strong></em>)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- WORKSHEET A: LIVEWORKSHEETS 17 DROPDOWN QUESTIONS       -->
+        <!-- ======================================================= -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300 mb-1">Worksheet 1 (Uploaded Image — 17 Qs)</span>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Complétez les phrases en utilisant Y ou EN</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Exemple : Elle va <span class="bg-rose-100 dark:bg-rose-900/40 px-1 rounded">au marché</span>. Elle <strong class="text-blue-600">y</strong> va chaque matin.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ws1-score" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800">0 / 17</span>
+              <button onclick="checkWorksheet1()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Check All 17</button>
+              <button onclick="revealWorksheet1()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">Show Answers</button>
+              <button onclick="renderActiveSection()" class="px-3 py-2 rounded-xl text-rose-600 dark:text-rose-400 text-xs font-semibold">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${WORKSHEET_YEN_DROPDOWN.map(q => `
+              <div id="ws1-row-${q.id}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${q.id}</span>
+                  <div class="text-sm flex-1">
+                    <div class="text-slate-600 dark:text-slate-300 mb-1.5">${q.prompt}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-medium text-slate-900 dark:text-white">
+                      <span>${q.before}</span>
+                      <select id="ws1-sel-${q.id}" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-bold text-blue-600 dark:text-blue-400 text-sm outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">--</option>
+                        <option value="y">y</option>
+                        <option value="en">en</option>
+                      </select>
+                      <span>${q.after}</span>
+                    </div>
+                    <div id="ws1-fb-${q.id}" class="hidden mt-2 text-xs"></div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- WORKSHEET B: PALM-BORDER SENTENCE REWRITE WORKSHEET     -->
+        <!-- ======================================================= -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="inline-block text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 mb-1">Worksheet 2 (Uploaded Palm-Border Sheet — 17 Rewrites)</span>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">Remplacez le complément souligné par le pronom qui convient</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Type the full rewritten sentence (or click "Show Answer" on any row to study it!). Watch out for Q11!</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="ws2-score" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800">0 / 17</span>
+              <button onclick="checkWorksheet2()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">Check My Sentences</button>
+              <button onclick="revealAllWorksheet2()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">Reveal All</button>
+            </div>
+          </div>
+
+          <!-- Sticky French Accent Keyboard Helper -->
+          <div class="sticky top-16 lg:top-4 z-20 mb-4 p-2.5 rounded-xl bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur border border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-300 mr-1">Accents:</span>
+            ${accents.map(ch => `
+              <button type="button" onmousedown="event.preventDefault()" onclick="insertAccentToLastInput('${ch === "'" ? "\\'" : ch}')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-sm font-bold hover:bg-blue-50 dark:hover:bg-blue-900/40 transition">${ch}</button>
+            `).join('')}
+            <span class="text-[11px] text-slate-500 ml-auto hidden sm:inline">Click any input, then tap a letter</span>
+          </div>
+
+          <!-- Part 1: Q10, Q11, Q12 -->
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Part 1 (Questions 10–12 • Watch for COI Trap!)</div>
+          <div class="space-y-3 mb-6">
+            ${WORKSHEET_YEN_REWRITE_TOP.map(item => renderRewriteRow('top', item)).join('')}
+          </div>
+
+          <!-- Part 2: Section 3 (Q1 - Q14) -->
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">Section 3 : Le pronom « Y » ou le pronom « EN » (Questions 1–14)</div>
+          <div class="space-y-3">
+            ${WORKSHEET_YEN_REWRITE_SEC3.map(item => renderRewriteRow('sec3', item)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRewriteRow(prefix, item) {
+      const uid = `${prefix}-${item.id}`;
+      return `
+        <div id="ws2-row-${uid}" class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="flex items-start gap-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 lg:w-1/2">
+              <span class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+              <span>${item.sentence}</span>
+            </div>
+            <div class="flex items-center gap-2 lg:w-1/2">
+              <input
+                id="ws2-in-${uid}"
+                type="text"
+                onfocus="lastFocusedInputId = 'ws2-in-${uid}'"
+                placeholder="Type rewritten French sentence..."
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+              />
+              <button
+                type="button"
+                onclick="toggleSingleRewrite('${uid}', '${item.answer.replace(/'/g, "\\'")}', '${item.tip.replace(/'/g, "\\'")}')"
+                class="px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-xs font-semibold shrink-0 transition"
+                title="Reveal Answer"
+              >Hint</button>
+            </div>
+          </div>
+          <div id="ws2-fb-${uid}" class="hidden mt-2 text-xs pl-8"></div>
+        </div>
+      `;
+    }
+
+    function checkWorksheet1() {
+      let score = 0;
+      WORKSHEET_YEN_DROPDOWN.forEach(q => {
+        const sel = document.getElementById(`ws1-sel-${q.id}`);
+        const row = document.getElementById(`ws1-row-${q.id}`);
+        const fb = document.getElementById(`ws1-fb-${q.id}`);
+        const isCorrect = sel.value === q.answer;
+        if (isCorrect) score++;
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/50', 'border-rose-400', 'bg-rose-50/50');
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          row.classList.add('border-emerald-400', 'bg-emerald-50/50');
+          fb.className = 'mt-2 text-xs text-emerald-700 dark:text-emerald-300 font-medium';
+          fb.innerHTML = `✓ Correct! ${q.why}`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/50');
+          fb.className = 'mt-2 text-xs text-rose-700 dark:text-rose-300 font-medium';
+          fb.innerHTML = `✗ Answer: <strong>${q.answer}</strong> — ${q.why}`;
+        }
+      });
+      document.getElementById('ws1-score').textContent = `${score} / 17`;
+      showToast(`Worksheet 1 Score: ${score}/17`, score >= 14 ? 'success' : 'info');
+    }
+
+    function revealWorksheet1() {
+      WORKSHEET_YEN_DROPDOWN.forEach(q => {
+        document.getElementById(`ws1-sel-${q.id}`).value = q.answer;
+      });
+      checkWorksheet1();
+    }
+
+    function toggleSingleRewrite(uid, answer, tip) {
+      const fb = document.getElementById(`ws2-fb-${uid}`);
+      fb.classList.remove('hidden');
+      fb.className = 'mt-2 text-xs pl-8 text-blue-700 dark:text-blue-300 font-medium';
+      fb.innerHTML = `💡 Answer: <strong>${answer}</strong> — ${tip}`;
+    }
+
+    function checkWorksheet2() {
+      const allItems = [
+        ...WORKSHEET_YEN_REWRITE_TOP.map(i => ({ ...i, prefix: 'top' })),
+        ...WORKSHEET_YEN_REWRITE_SEC3.map(i => ({ ...i, prefix: 'sec3' }))
+      ];
+      let score = 0;
+      allItems.forEach(item => {
+        const uid = `${item.prefix}-${item.id}`;
+        const input = document.getElementById(`ws2-in-${uid}`);
+        const row = document.getElementById(`ws2-row-${uid}`);
+        const fb = document.getElementById(`ws2-fb-${uid}`);
+
+        const userNorm = stripAccents(normalizeText(input.value));
+        const targetNorm = stripAccents(normalizeText(item.answer));
+        const alts = (item.alt || []).map(a => stripAccents(normalizeText(a)));
+        const isCorrect = userNorm !== '' && (userNorm === targetNorm || alts.includes(userNorm));
+        if (isCorrect) score++;
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/40', 'border-rose-400', 'bg-rose-50/40');
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          row.classList.add('border-emerald-400', 'bg-emerald-50/40');
+          fb.className = 'mt-2 text-xs pl-8 text-emerald-700 dark:text-emerald-300 font-medium';
+          fb.innerHTML = `✓ Parfait ! <strong>${item.answer}</strong> — ${item.tip}`;
+        } else {
+          row.classList.add('border-rose-400', 'bg-rose-50/40');
+          fb.className = 'mt-2 text-xs pl-8 text-rose-700 dark:text-rose-300 font-medium';
+          fb.innerHTML = `✗ Expected: <strong>${item.answer}</strong> — ${item.tip}`;
+        }
+      });
+      document.getElementById('ws2-score').textContent = `${score} / 17`;
+      showToast(`Worksheet 2 Score: ${score}/17`, score >= 13 ? 'success' : 'info');
+      if (score === 17) markTopicComplete('y_en', true);
+    }
+
+    function revealAllWorksheet2() {
+      const allItems = [
+        ...WORKSHEET_YEN_REWRITE_TOP.map(i => ({ ...i, prefix: 'top' })),
+        ...WORKSHEET_YEN_REWRITE_SEC3.map(i => ({ ...i, prefix: 'sec3' }))
+      ];
+      allItems.forEach(item => {
+        const uid = `${item.prefix}-${item.id}`;
+        document.getElementById(`ws2-in-${uid}`).value = item.answer;
+      });
+      checkWorksheet2();
+    }
+
+    // --- 6. TRANSLATIONS (FR <-> EN) ---
+    let transDirection = 'fr_en';
+    function renderTranslations() {
+      const list = transDirection === 'fr_en' ? TRANSLATIONS_FR_EN : TRANSLATIONS_EN_FR;
+      return `
+        ${moduleHeader(6, 'Translations (French ↔ English)', 'Click any flashcard to flip and verify your exam translation!', 'translations')}
+
+        <!-- Direction Switcher -->
+        <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/70 dark:bg-slate-800 mb-6">
+          <button onclick="transDirection='fr_en'; renderActiveSection();" class="px-4 py-2 rounded-xl text-sm font-bold transition ${transDirection === 'fr_en' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400'}">
+            🇫🇷 French → English
+          </button>
+          <button onclick="transDirection='en_fr'; renderActiveSection();" class="px-4 py-2 rounded-xl text-sm font-bold transition ${transDirection === 'en_fr' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400'}">
+            🇬🇧 English → French
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${list.map((card, idx) => {
+            const frontText = transDirection === 'fr_en' ? card.fr : card.en;
+            const backText = transDirection === 'fr_en' ? card.en : card.fr;
+            const frontLang = transDirection === 'fr_en' ? 'Français' : 'English';
+            const backLang = transDirection === 'fr_en' ? 'English Translation' : 'Traduction Française';
+            return `
+              <div onclick="this.classList.toggle('flipped')" class="flip-card cursor-pointer h-44 select-none">
+                <div class="flip-inner relative w-full h-full">
+                  <!-- Front -->
+                  <div class="flip-face absolute inset-0 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-xs hover:border-blue-400 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">${frontLang} #${idx + 1}</span>
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${card.tag}</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-snug">${frontText}</p>
+                    <div class="text-xs text-slate-400 flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Tap to flip</div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-face flip-back absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-5 flex flex-col justify-between shadow-md">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-blue-100">${backLang}</span>
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/15">${card.tag}</span>
+                    </div>
+                    <p class="text-base sm:text-lg font-bold leading-snug">${backText}</p>
+                    <div class="text-xs text-blue-200 flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Tap to flip back</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // --- 7. READING COMPREHENSION ---
+    let activePassageIdx = 0;
+    function renderReading() {
+      const p = READING_PASSAGES[activePassageIdx];
+      const qKey = activePassageIdx === 0 ? 'read-p1' : 'read-p2';
+      return `
+        ${moduleHeader(7, 'Reading Comprehension (Compréhension Écrite)', 'Read carefully, review the vocabulary glossary, and answer exam-style questions.', 'reading')}
+
+        <div class="flex flex-wrap gap-2 mb-5">
+          ${READING_PASSAGES.map((item, idx) => `
+            <button onclick="activePassageIdx=${idx}; renderActiveSection();" class="px-4 py-2.5 rounded-xl text-sm font-bold transition ${activePassageIdx === idx ? 'bg-blue-600 text-white shadow-sm' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50'}">
+              ${item.title}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${p.title}</h3>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${p.level}</span>
+          </div>
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+            ${p.text.map(para => `<p>${para}</p>`).join('')}
+          </div>
+
+          <!-- Glossary Accordion -->
+          <details class="mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700">
+            <summary class="cursor-pointer font-bold text-sm text-blue-600 dark:text-blue-400 select-none">📖 Show Vocabulary Glossary (${p.glossary.length} terms)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 text-xs sm:text-sm">
+              ${p.glossary.map(([fr, en]) => `
+                <div class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between gap-2">
+                  <strong class="text-slate-900 dark:text-white">${fr}</strong>
+                  <span class="text-slate-500 dark:text-slate-400">${en}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        </div>
+
+        ${renderMCQBlock(qKey, 'Questions de Compréhension', p.questions)}
+      `;
+    }
+
+    // --- 8. WRITING COMPREHENSION: DÉCRIVEZ UN FILM ---
+    let highlightEssayGrammar = true;
+    let showEssayTranslation = false;
+    function renderWriting() {
+      const modelPlain = `Le week-end dernier, j'ai regardé un film français magnifique qui s'appelle « Intouchables ». C'est une comédie dramatique réalisée par Olivier Nakache et Éric Toledano. Je l'ai vu au cinéma avec mes amis et nous y sommes allés samedi soir.\n\nL'histoire se passe à Paris. Le film raconte l'amitié incroyable entre Philippe, un homme riche qui est tétraplégique, et Driss, un jeune homme plein d'énergie qui vient de la banlieue. Au début, Philippe avait besoin d'un assistant et il a choisi Driss. Même si leurs vies étaient très différentes, ils se sont vite habitués l'un à l'autre. Driss a apporté beaucoup de joie dans la vie de Philippe.\n\nJ'ai adoré ce film parce que les acteurs, François Cluzet et Omar Sy, jouent merveilleusement bien. La musique était aussi émouvante. C'est un film dont je parlerai longtemps ! Si vous cherchez un film drôle et touchant, je vous conseille vraiment de le regarder : vous en garderez un souvenir inoubliable.`;
+
+      const modelHighlighted = `
+        <p class="mb-3">Le week-end dernier, <span class="px-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 font-semibold" title="Passé Composé">j'ai regardé</span> un film français magnifique <span class="px-1 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 font-semibold" title="Pronom Relatif">qui</span> s'appelle « Intouchables ». C'est une comédie dramatique réalisée par Olivier Nakache et Éric Toledano. Je <span class="px-1 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 font-semibold" title="COD + PC">l'ai vu</span> au cinéma avec mes amis et nous <span class="px-1 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-semibold" title="Y + Passé Composé">y sommes allés</span> samedi soir.</p>
+        <p class="mb-3">L'histoire se passe à Paris. Le film raconte l'amitié incroyable entre Philippe, un homme riche <span class="px-1 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 font-semibold">qui</span> est tétraplégique, et Driss, un jeune homme plein d'énergie <span class="px-1 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 font-semibold">qui</span> vient de la banlieue. Au début, Philippe <span class="px-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-semibold" title="Imparfait">avait</span> besoin d'un assistant et il <span class="px-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 font-semibold">a choisi</span> Driss. Même si leurs vies <span class="px-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-semibold">étaient</span> très différentes, ils <span class="px-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 font-semibold" title="Pronominal PC">se sont vite habitués</span> l'un à l'autre. Driss <span class="px-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 font-semibold">a apporté</span> beaucoup de joie dans la vie de Philippe.</p>
+        <p>J'<span class="px-1 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200 font-semibold">ai adoré</span> ce film parce que les acteurs, François Cluzet et Omar Sy, jouent merveilleusement bien. La musique <span class="px-1 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 font-semibold">était</span> aussi émouvante. C'est un film <span class="px-1 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200 font-semibold" title="Pronom Relatif">dont</span> je <span class="px-1 rounded bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200 font-semibold" title="Futur Simple">parlerai</span> longtemps ! Si vous cherchez un film drôle et touchant, je <span class="px-1 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 font-semibold">vous</span> conseille vraiment de <span class="px-1 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200 font-semibold">le</span> regarder : vous <span class="px-1 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-semibold" title="EN + Futur Simple">en garderez</span> un souvenir inoubliable.</p>
+      `;
+
+      const checklistItems = [
+        ['pc', 'Used Passé Composé (j’ai regardé, je l’ai vu...)'],
+        ['imp', 'Used Imparfait for descriptions (était, avait...)'],
+        ['fut', 'Included Futur Simple (je parlerai, vous aimerez...)'],
+        ['rel', 'Included Relative Pronouns (qui, que, où, dont)'],
+        ['yen', 'Included COD/COI or Y/EN pronouns'],
+        ['words', 'Reached 120–180 words with clear Intro, Plot & Opinion']
+      ];
+
+      const accents = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ô', 'ù', 'û', '« ', ' »'];
+      const wc = (appState.savedEssay || '').trim() ? appState.savedEssay.trim().split(/\s+/).length : 0;
+
+      return `
+        ${moduleHeader(8, 'Writing Comprehension (Production Écrite)', 'Exam Topic: « Décrivez un film que vous avez vu récemment. »', 'writing')}
+
+        <!-- Exam Topic Callout -->
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-5 sm:p-6 mb-6 shadow-md">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-200 mb-1">Confirmed Sem 5 Exam Topic</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold">« Décrivez un film que vous avez vu récemment. »</h3>
+          <p class="text-sm text-emerald-100 mt-1.5">Pro Tip: Examiners award top marks when your essay naturally blends <strong>Passé Composé, Imparfait, Futur Simple, Qui/Que/Dont, and Y/EN</strong>!</p>
+        </div>
+
+        <!-- Model Essay Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 mb-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h3 class="font-bold text-lg text-slate-900 dark:text-white">A+ Model Essay (~170 words)</h3>
+              <p class="text-xs text-slate-500">Uses every single grammar point from your Sem 5 syllabus!</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="highlightEssayGrammar=!highlightEssayGrammar; renderActiveSection();" class="px-3 py-1.5 rounded-xl text-xs font-semibold ${highlightEssayGrammar ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800'} transition">
+                ${highlightEssayGrammar ? '🎨 Grammar Highlights: ON' : '🎨 Grammar Highlights: OFF'}
+              </button>
+              <button onclick="showEssayTranslation=!showEssayTranslation; renderActiveSection();" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                ${showEssayTranslation ? 'Hide English' : 'Show English'}
+              </button>
+              <button onclick="copyTextToClipboard(\`${modelPlain.replace(/`/g, '')}\`)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition">
+                Copy Essay
+              </button>
+            </div>
+          </div>
+
+          ${highlightEssayGrammar ? `
+            <div class="flex flex-wrap gap-2 text-[11px] font-semibold mb-4">
+              <span class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-200">Passé Composé</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200">Imparfait</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-100 dark:bg-cyan-900/50 text-cyan-800 dark:text-cyan-200">Futur Simple</span>
+              <span class="px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-900/50 text-violet-800 dark:text-violet-200">Pronoms Relatifs</span>
+              <span class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-200">COD / COI</span>
+              <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200">Y / EN</span>
+            </div>
+          ` : ''}
+
+          <div class="text-sm sm:text-base leading-relaxed text-slate-800 dark:text-slate-200">
+            ${highlightEssayGrammar ? modelHighlighted : modelPlain.split('\n\n').map(p => `<p class="mb-3">${p}</p>`).join('')}
+          </div>
+
+          ${showEssayTranslation ? `
+            <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-600 dark:text-slate-400 italic space-y-2">
+              <p><strong>English Translation:</strong> Last weekend, I watched a magnificent French film called "Intouchables". It is a comedy-drama directed by Olivier Nakache and Éric Toledano. I saw it at the cinema with my friends and we went there on Saturday evening.</p>
+              <p>The story takes place in Paris. The film tells the incredible friendship between Philippe, a wealthy man who is quadriplegic, and Driss, an energetic young man who comes from the suburbs. At first, Philippe needed an assistant and he chose Driss. Even though their lives were very different, they quickly got used to each other. Driss brought a lot of joy into Philippe's life.</p>
+              <p>I loved this movie because the actors, François Cluzet and Omar Sy, act wonderfully well. The music was also moving. It is a film that I will talk about for a long time! If you are looking for a funny and touching movie, I truly advise you to watch it: you will keep an unforgettable memory of it.</p>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Vocabulary Bank -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400 mb-2">🎬 Film Genres</h4>
+            <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
+              <li>• un film d'action / d'aventure</li>
+              <li>• une comédie / une comédie dramatique</li>
+              <li>• un film de science-fiction</li>
+              <li>• un thriller / un film policier</li>
+              <li>• un dessin animé / un documentaire</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h4 class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mb-2">✨ Useful Phrases</h4>
+            <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
+              <li>• <strong>L'histoire se passe à...</strong> (takes place in)</li>
+              <li>• <strong>Le film raconte l'histoire de...</strong> (tells the story of)</li>
+              <li>• <strong>Le personnage principal est...</strong> (main character)</li>
+              <li>• <strong>Réalisé par...</strong> (directed by)</li>
+              <li>• <strong>Je vous conseille de le voir !</strong> (I advise you to see it)</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h4 class="font-bold text-sm text-rose-600 dark:text-rose-400 mb-2">💬 High-Scoring Adjectives</h4>
+            <ul class="text-xs space-y-1 text-slate-600 dark:text-slate-300">
+              <li>• <strong>passionnant(e)</strong> (exciting/gripping)</li>
+              <li>• <strong>émouvant(e) / touchant(e)</strong> (moving)</li>
+              <li>• <strong>drôle / amusant(e)</strong> (funny)</li>
+              <li>• <strong>inoubliable</strong> (unforgettable)</li>
+              <li>• <strong>ennuyeux / ennuyeuse</strong> (boring)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Practice Essay Studio -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="pen-tool" class="w-5 h-5 text-blue-600"></i> Practice Writing Your Own Essay
+            </h3>
+            <span id="essay-word-count" class="text-xs font-bold px-3 py-1 rounded-full ${wc >= 120 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${wc} words (Target: 120–180)</span>
+          </div>
+
+          <!-- Accent Toolbar -->
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            ${accents.map(ch => `
+              <button type="button" onclick="insertAccent('essay-editor', '${ch}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold transition">${ch}</button>
+            `).join('')}
+          </div>
+
+          <textarea
+            id="essay-editor"
+            rows="7"
+            oninput="handleEssayInput(this.value)"
+            placeholder="Récemment, j'ai vu un film qui s'appelle..."
+            class="w-full p-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm sm:text-base leading-relaxed focus:ring-2 focus:ring-blue-500 outline-none"
+          >${appState.savedEssay || ''}</textarea>
+
+          <!-- Self-Check Rubric -->
+          <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="text-xs font-bold uppercase text-slate-500 mb-2">Exam Self-Check Rubric</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${checklistItems.map(([key, label]) => `
+                <label class="flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <input type="checkbox" ${appState.essayChecks[key] ? 'checked' : ''} onchange="appState.essayChecks['${key}']=this.checked; saveState();" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+                  <span class="text-slate-700 dark:text-slate-300">${label}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleEssayInput(val) {
+      appState.savedEssay = val;
+      saveState();
+      const wc = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const badge = document.getElementById('essay-word-count');
+      if (badge) {
+        badge.textContent = `${wc} words (Target: 120–180)`;
+        badge.className = `text-xs font-bold px-3 py-1 rounded-full ${wc >= 120 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+      }
+    }
+
+    // --- 9. CIVILISATION FRANÇAISE ---
+    function renderCivilisation() {
+      const cards = [
+        {
+          icon: 'map', title: 'Géographie & L’Hexagone',
+          points: [
+            '<strong>L’Hexagone:</strong> Nickname for mainland France (6-sided shape).',
+            '<strong>5 Main Rivers:</strong> La Loire (longest), La Seine (Paris), Le Rhône, La Garonne, Le Rhin.',
+            '<strong>Mountains:</strong> Les Alpes (Mont Blanc, 4808m), Les Pyrénées, Le Jura, Les Vosges, Le Massif Central.',
+            '<strong>DROM / DOM (Overseas):</strong> La Réunion, Guadeloupe, Martinique, Guyane, Mayotte.'
+          ]
+        },
+        {
+          icon: 'flag', title: 'République, Symboles & Fêtes',
+          points: [
+            '<strong>Devise (Motto):</strong> <em>Liberté, Égalité, Fraternité</em>.',
+            '<strong>Hymne national:</strong> <em>La Marseillaise</em>. <strong>Symbole:</strong> Marianne & Le Coq gaulois.',
+            '<strong>14 Juillet:</strong> Fête Nationale (Storming of the Bastille, 1789).',
+            '<strong>21 Juin:</strong> Fête de la Musique (free street concerts everywhere).'
+          ]
+        },
+        {
+          icon: 'film', title: 'Cinéma, Arts & Monuments',
+          points: [
+            '<strong>Cinéma:</strong> Invented by <em>les frères Lumière</em> (1895). Top awards: <em>Palme d’Or</em> (Festival de Cannes, May) & <em>Les César</em>.',
+            '<strong>Monuments (Paris):</strong> La Tour Eiffel (1889), Le Louvre (<em>La Joconde</em>), L’Arc de Triomphe, Notre-Dame, Le Sacré-Cœur, Versailles.',
+            '<strong>La Francophonie:</strong> 300M+ speakers across France, Belgium, Switzerland, Canada (Québec), and Africa.'
+          ]
+        },
+        {
+          icon: 'graduation-cap', title: 'Éducation & Gastronomie',
+          points: [
+            '<strong>Système scolaire:</strong> École maternelle → École primaire → Collège → <strong>Lycée</strong>.',
+            '<strong>Le BAC (Baccalauréat):</strong> National exam at the end of Lycée to enter university (e.g., La Sorbonne).',
+            '<strong>Gastronomie:</strong> Recognized by UNESCO! Baguette, croissants, fromages (Camembert, Brie, Roquefort), crêpes, ratatouille.'
+          ]
+        }
+      ];
+
+      return `
+        ${moduleHeader(9, 'Civilisation Française', 'Essential exam facts on French culture, geography, festivals, education, cinema & La Francophonie.', 'civilisation')}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          ${cards.map(c => `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-3">
+                <span class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center"><i data-lucide="${c.icon}" class="w-4 h-4"></i></span>
+                ${c.title}
+              </h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                ${c.points.map(pt => `<li class="leading-relaxed">• ${pt}</li>`).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        ${renderMCQBlock('civ-quiz', 'Civilisation Quick-Fire Quiz (10 Exam Questions)', CIVILISATION_QUIZ)}
+      `;
+    }
+
+    // --- 10. FULL MOCK EXAM ---
+    function renderMockExam() {
+      return `
+        ${moduleHeader('★', 'Full End-Sem 2026 Mock Exam', 'Test yourself across all 9 syllabus topics in one 20-question exam simulation!', 'mock_exam')}
+        <div class="rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4 mb-2 text-xs sm:text-sm text-indigo-900 dark:text-indigo-200 flex items-center gap-3">
+          <i data-lucide="award" class="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0"></i>
+          <span>Aim for <strong>16/20 (80%+)</strong> to be completely confident for your Sem 5 End-Sem French Exam! Every question gives instant feedback.</span>
+        </div>
+        ${renderMCQBlock('mock-quiz', 'Sem 5 Comprehensive Mock Test (20 Questions)', MOCK_EXAM_QUESTIONS)}
+      `;
+    }
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMobileMenu);
+      renderSidebar();
+      renderActiveSection();
+    });
+  </script>
+</body>
+</html>
