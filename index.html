@@ -260,7 +260,8 @@
       { id: 'reading', num: '7', label: 'Reading Comprehension', icon: 'book-open', trackable: true },
       { id: 'writing', num: '8', label: 'Writing: Décrivez un film', icon: 'pen-tool', trackable: true, badge: 'Topic' },
       { id: 'civilisation', num: '9', label: 'Civilisation Française', icon: 'landmark', trackable: true },
-      { id: 'mock_exam', num: '★', label: 'Full Mock Exam (20 Qs)', icon: 'graduation-cap', trackable: true }
+      { id: 'mock_exam', num: '★', label: 'Full Mock Exam (20 Qs)', icon: 'graduation-cap', trackable: true },
+      { id: 'sem5_mock_paper', num: '★', label: 'Sem 5 Mock Paper (2026)', icon: 'file-text', trackable: true, badge: '2026' }
     ];
 
     // =========================================================================
@@ -746,6 +747,7 @@
         case 'writing': container.innerHTML = renderWriting(); break;
         case 'civilisation': container.innerHTML = renderCivilisation(); break;
         case 'mock_exam': container.innerHTML = renderMockExam(); break;
+        case 'sem5_mock_paper': container.innerHTML = renderSem5MockPaper(); break;
         default: container.innerHTML = renderDashboard();
       }
       lucide.createIcons();
@@ -1728,6 +1730,216 @@
           <span>Aim for <strong>16/20 (80%+)</strong> to be completely confident for your Sem 5 End-Sem French Exam! Every question gives instant feedback.</span>
         </div>
         ${renderMCQBlock('mock-quiz', 'Sem 5 Comprehensive Mock Test (20 Questions)', MOCK_EXAM_QUESTIONS)}
+      `;
+    }
+
+    // --- 11. SEM 5 MOCK PAPER (2026) ---
+    function toggleAllSem5Answers(show) {
+      document.querySelectorAll('.sem5-ans').forEach(el => {
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function renderSem5MockPaper() {
+      const sections = [
+        {
+          title: '1. Conjuguez les verbes au passé composé',
+          items: [
+            ['Je ________________________ au marché. (aller)', 'suis allé(e)'],
+            ['Nous ________________________ dans un parc. (se promener)', 'nous sommes promené(e)s'],
+            ['Elle ________________________ ses devoirs. (finir)', 'a fini'],
+            ['Ils ________________________ un film. (regarder)', 'ont regardé'],
+            ['Tu ________________________ à Marie. (téléphoner)', 'as téléphoné'],
+            ['Vous ________________________ le train. (prendre)', 'avez pris'],
+            ['Elles ________________________ en France. (arriver)', 'sont arrivées'],
+            ['Il ________________________ un gâteau. (faire)', 'a fait'],
+            ['Nous ________________________ nos amis. (voir)', 'avons vu'],
+            ['J’________________________ une lettre. (écrire)', 'ai écrit']
+          ]
+        },
+        {
+          title: '2. Remplissez les tirets en conjuguant le verbe au temps convenable',
+          items: [
+            ['Ils ________________________ (envoyer) une lettre demain. – futur simple', 'enverront'],
+            ['Nous ________________________ (prendre) le train ce soir. – futur simple', 'prendrons'],
+            ['Tu ________________________ (venir) à la fête samedi. – futur simple', 'viendras'],
+            ['Elles ________________________ (avoir) beaucoup de devoirs. – l’imparfait', 'avaient'],
+            ['Je ________________________ (jouer) au tennis chaque dimanche. – l’imparfait', 'jouais'],
+            ['Vous ________________________ (être) très gentils avec nous. – l’imparfait', 'étiez'],
+            ['Dès qu’il ________________________ (finir), il est parti. – présent', 'finit'],
+            ['Dès que nous ________________________ (arriver), nous mangeons. – présent', 'arrivons'],
+            ['Après les cours, ils ________________________ (se reposer) souvent. – présent', 'se reposent'],
+            ['Après le dîner, je ________________________ (regarder) la télévision. – présent', 'regarde']
+          ]
+        },
+        {
+          title: '3. Remplacez les mots soulignés par les pronoms COD et COI',
+          items: [
+            ['Je regarde le film.', 'Je le regarde.'],
+            ['Nous parlons à notre professeur.', 'Nous lui parlons.'],
+            ['Elle invite ses amis.', 'Elle les invite.'],
+            ['Tu donnes le livre à Marie.', 'Tu le lui donnes. (ou: Tu lui donnes le livre / Tu le donnes à Marie)'],
+            ['Ils visitent leurs grands-parents.', 'Ils les visitent.'],
+            ['Vous téléphonez à Paul.', 'Vous lui téléphonez.'],
+            ['Je prends les clés.', 'Je les prends.'],
+            ['Elle écrit une lettre à ses parents.', 'Elle leur écrit une lettre. (ou: Elle la leur écrit)'],
+            ['Nous écoutons la musique.', 'Nous l’écoutons.'],
+            ['Tu montres les photos à tes cousins.', 'Tu leur montres les photos. (ou: Tu les leur montres)']
+          ]
+        },
+        {
+          title: '4. Mettez les pronoms relatifs (qui, que, où)',
+          items: [
+            ['Voici le garçon _____________ parle espagnol.', 'qui'],
+            ['C’est le livre _____________ j’aime beaucoup.', 'que'],
+            ['Voilà la ville _____________ nous habitons.', 'où'],
+            ['Le film _____________ nous regardons est drôle.', 'que'],
+            ['La femme _____________ travaille ici est gentille.', 'qui'],
+            ['Voici la maison _____________ ils veulent acheter.', 'qu’ (que)'],
+            ['Le professeur _____________ enseigne le français est strict.', 'qui'],
+            ['Voilà le café _____________ nous allons souvent.', 'où'],
+            ['Le chien _____________ court dans le jardin est noir.', 'qui'],
+            ['C’est le musée _____________ nous visitons demain.', 'que']
+          ]
+        },
+        {
+          title: '5. Remplacez les mots soulignés par les pronoms Y et EN',
+          items: [
+            ['a. Mes parents vont à Paris chaque été.', 'Mes parents y vont chaque été.'],
+            ['b. Sophie mange deux croissants tous les matins.', 'Sophie en mange deux tous les matins.'],
+            ['c. Nous pensons souvent à notre prochain voyage pendant les vacances d\'hiver.', 'Nous y pensons souvent pendant les vacances d\'hiver.'],
+            ['d. Mon frère a acheté des livres intéressants à la librairie.', 'Mon frère en a acheté à la librairie.'],
+            ['e. Les étudiants participent à un atelier de français.', 'Les étudiants y participent.'],
+            ['f. Ma mère a besoin de quelques légumes frais.', 'Ma mère en a besoin.'],
+            ['g. Vous passez beaucoup de temps à la bibliothèque pour préparer vos examens.', 'Vous y passez beaucoup de temps pour préparer vos examens.'],
+            ['h. Paul revient du marché.', 'Paul en revient.'],
+            ['i. Les enfants s\'intéressent aux animaux sauvages.', 'Les enfants s\'y intéressent.'],
+            ['j. Est-ce que tu as des photos de ton voyage en Italie dans ton téléphone ?', 'Est-ce que tu en as dans ton téléphone ?']
+          ]
+        },
+        {
+          title: '6. Traduisez les phrases en anglais',
+          items: [
+            ['Les Français aiment boire du café le matin.', 'The French like to drink coffee in the morning.'],
+            ['Je joue au football avec mes amis.', 'I play football (soccer) with my friends.'],
+            ['Nous mangeons des croissants au petit-déjeuner.', 'We eat croissants for breakfast.'],
+            ['Elle écoute de la musique française.', 'She listens to French music.'],
+            ['Les enfants regardent la télévision.', 'The children watch television.'],
+            ['Il achète du fromage au marché.', 'He buys cheese at the market.'],
+            ['Vous aimez les fruits et les légumes.', 'You like fruits and vegetables.'],
+            ['Nous visitons Paris pendant les vacances.', 'We visit Paris during the holidays.'],
+            ['Marie parle avec son professeur.', 'Marie talks with her teacher.'],
+            ['Ils voyagent en train.', 'They travel by train.']
+          ]
+        },
+        {
+          title: '7. Traduisez les phrases en français',
+          items: [
+            ['She likes French music.', 'Elle aime la musique française.'],
+            ['We eat dinner at eight o’clock.', 'Nous dînons à huit heures. (ou: Nous mangeons le dîner à huit heures.)'],
+            ['They used to visit the museum every Sunday.', 'Ils visitaient le musée chaque dimanche.'],
+            ['My brother drank orange juice.', 'Mon frère a bu du jus d’orange.'],
+            ['The children are playing in the garden.', 'Les enfants jouent dans le jardin.'],
+            ['I study French at university.', 'J’étudie le français à l’université.'],
+            ['She buys bread from the bakery.', 'Elle achète du pain à la boulangerie.'],
+            ['We travel to France in summer.', 'Nous voyageons en France en été.'],
+            ['Nicolas watches television after dinner.', 'Nicolas regarde la télévision après le dîner.'],
+            ['They love chocolates and cakes.', 'Ils aiment les chocolats et les gâteaux.']
+          ]
+        }
+      ];
+
+      const comprehensionQs = [
+        ['Où habite Paul ?', 'Il habite dans une petite ville en France.'],
+        ['Avec qui habite-t-il ?', 'Il vit avec ses parents et sa sœur.'],
+        ['À quelle heure se lève-t-il ?', 'Il se lève à sept heures.'],
+        ['Comment va-t-il à l’école ?', 'Il va à l’école en bus.'],
+        ['Quelles matières aime-t-il ?', 'Il aime le français et le sport.'],
+        ['Que fait-il après les cours ?', 'Il joue au football avec ses amis.'],
+        ['Avec qui joue-t-il au football ?', 'Il joue au football avec ses amis.'],
+        ['Que fait sa famille le soir ?', 'Sa famille mange ensemble et regarde la télévision.'],
+        ['Regardent-ils la télévision le matin ?', 'Non, ils regardent la télévision le soir.'],
+        ['Paul habite-t-il dans une grande ville ?', 'Non, il habite dans une petite ville.']
+      ];
+
+      const civilisationQs = [
+        ['Quelles sont les couleurs du drapeau français ?', 'Bleu, blanc, rouge.'],
+        ['Quelle est la capitale de la France ?', 'Paris.'],
+        ['Nommez deux villes de la France.', 'Lyon, Marseille (ou Nice, Toulouse, Bordeaux, Strasbourg...).'],
+        ['Nommez deux monuments français.', 'La Tour Eiffel, le Musée du Louvre (ou l’Arc de Triomphe, Notre-Dame...).'],
+        ['Nommez deux fleuves français.', 'La Seine, la Loire (ou le Rhône, la Garonne, le Rhin).'],
+        ['Quel est le plat traditionnel de la France ?', 'Le bœuf bourguignon / le coq au vin / la ratatouille / la quiche lorraine.'],
+        ['Quelle fête nationale célèbre-t-on le 14 juillet ?', 'La prise de la Bastille (la Fête nationale).'],
+        ['Nommez deux montagnes de la France.', 'Les Alpes, les Pyrénées (ou le Massif central, les Vosges, le Jura).'],
+        ['Quel est le symbole de la France ?', 'Le coq gaulois / Marianne.'],
+        ['Nommez deux couturiers français.', 'Coco Chanel, Christian Dior (ou Yves Saint Laurent, Jean-Paul Gaultier).']
+      ];
+
+      const renderQBlock = (title, items) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">${title}</h3>
+          <div class="space-y-3">
+            ${items.map(([q, a], idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-200">${idx + 1}. ${q}</p>
+                  <button onclick="this.parentElement.nextElementSibling.classList.toggle('hidden')" class="self-start sm:self-auto shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-900/60 transition">
+                    Toggle Answer
+                  </button>
+                </div>
+                <p class="sem5-ans hidden mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">✓ ${a}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-6 shadow-md">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">Sem 5 Mock Paper (2026)</span>
+              <h2 class="text-2xl font-bold">Complete Practice Paper</h2>
+              <p class="text-sm text-blue-100 mt-1">All 10 sections from your uploaded Sem 5 Mock Paper with interactive answer keys.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="toggleAllSem5Answers(true)" class="px-3.5 py-2 rounded-xl bg-white text-blue-700 text-xs font-bold hover:bg-blue-50 transition">Show All Answers</button>
+              <button onclick="toggleAllSem5Answers(false)" class="px-3.5 py-2 rounded-xl bg-white/15 text-white text-xs font-bold hover:bg-white/25 transition">Hide All</button>
+            </div>
+          </div>
+
+          ${sections.map(s => renderQBlock(s.title, s.items)).join('')}
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">8. Production Écrite</h3>
+            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">Sujet : <em>« Décrivez un film que vous avez récemment vu »</em></p>
+            <button onclick="navigateTo('writing')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200 transition">
+              Open Full Writing Guide & Model Essay →
+            </button>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">9. Compréhension Écrite</h3>
+            <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-sm text-slate-800 dark:text-slate-200 leading-relaxed mb-4">
+              <strong>Texte :</strong> Paul habite dans une petite ville en France. Il vit avec ses parents et sa sœur. Chaque matin, il se lève à sept heures et va à l’école en bus. À l’école, il aime le français et le sport. Après les cours, il joue au football avec ses amis. Le soir, sa famille mange ensemble et regarde la télévision.
+            </div>
+            <div class="space-y-3">
+              ${comprehensionQs.map(([q, a], idx) => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <p class="text-sm font-medium text-slate-800 dark:text-slate-200">${idx + 1}. ${q}</p>
+                    <button onclick="this.parentElement.nextElementSibling.classList.toggle('hidden')" class="self-start sm:self-auto shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 hover:bg-blue-200 dark:hover:bg-blue-900/60 transition">
+                      Toggle Answer
+                    </button>
+                  </div>
+                  <p class="sem5-ans hidden mt-2 text-sm font-semibold text-emerald-700 dark:text-emerald-400">✓ ${a}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${renderQBlock('10. Civilisation', civilisationQs)}
+        </div>
       `;
     }
 
